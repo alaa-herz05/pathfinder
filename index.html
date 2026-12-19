@@ -5,6 +5,12 @@
 <title>Pathfinder: AI Pathfinder in Video Games</title>
 <meta name="claude:search" content="Pathfinder is an interactive educational site for an Artificial Intelligence course project, drawn in a vintage 1930s cartoon style. A Pac-Man main character navigates a maze using Greedy Best-First Search or A* Search, with a step-by-step algorithms view, live comparison charts and a comparison of completeness, optimality and speed.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1C1411">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pathfinder">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 16 L29 9 A15 15 0 1 0 29 23 Z' fill='%23F6BE2C' stroke='%231C1411' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Josefin+Sans:wght@400;600;700&display=swap">
 <style>
@@ -280,5 +286,6 @@ const setAlg=a=>{alg=a;$('ag').setAttribute('aria-pressed',a==='greedy');$('aa')
 $('ag').onclick=()=>setAlg('greedy');$('aa').onclick=()=>setAlg('astar');$('ex').onchange=draw;$('gh').onchange=()=>{stop();reset()};
 recompute();reset();
 </script>
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>

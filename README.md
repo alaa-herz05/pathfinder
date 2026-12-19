@@ -120,6 +120,9 @@ They are compared on **nodes expanded**, **route length** and **execution time**
 ```
 pathfinder-ai-pacman/
 ├── index.html        The complete project: page, game, algorithms and visualisation
+├── manifest.webmanifest   App manifest (name, colours, icons)
+├── sw.js             Service worker for offline use
+├── icons/            App icons
 ├── README.md
 └── assets/           Illustrations used in this README
     ├── banner.svg
@@ -142,12 +145,25 @@ python -m http.server 8000
 
 Then open `http://localhost:8000`. An internet connection is only needed to load the web fonts.
 
+## Install as an app
+
+Pathfinder is a Progressive Web App (PWA). Once it is served over HTTPS (GitHub Pages does this), it can be installed and used offline like a native app.
+
+| Device | How to install |
+| --- | --- |
+| Android (Chrome) | Open the live demo, tap the menu, then **Install app** |
+| iPhone and iPad (Safari) | Tap **Share**, then **Add to Home Screen** |
+| Windows, macOS, Linux (Chrome or Edge) | Click the install icon in the address bar |
+
+To get an Android package (`.apk` or `.aab`) or a Windows installer, paste the live demo link into [PWABuilder](https://www.pwabuilder.com) and download the package it generates.
+
 ## Technology
 
 - HTML5 and CSS3 for the layout and the cartoon theme
 - JavaScript (ES6) for the game, the search algorithms and the animations
 - HTML Canvas for the arena and the step-by-step visualisation
 - A binary heap as the priority queue for both algorithms
+- Web App Manifest and a service worker for installation and offline use
 
 ## Team
 
