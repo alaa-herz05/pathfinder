@@ -38,14 +38,14 @@ To enable it, go to **Settings > Pages**, choose the `main` branch and the root 
 
 ## Features
 
-- **The arena.** Two identical copies of the maze run side by side. Pac-Man follows exactly the same random path in both, Blinky hunts him with Greedy and Pinky hunts him with A*. A live scoreboard shows who caught him first, the steps to catch, the nodes expanded, the route length and the planning time.
+- **Duel mode.** Two identical copies of the maze run side by side. Pac-Man follows exactly the same random path in both, Blinky hunts him with Greedy and Pinky hunts him with A*. A live scoreboard shows who caught him first, the steps to catch, the nodes expanded, the route length and the planning time.
 - **Play yourself.** Steer Pac-Man with the arrow keys, W, A, S, D, a swipe on the phone or on-screen buttons while Blinky (Greedy) and Pinky (A*) hunt you in the same maze, with live statistics for both enemies.
 - **Algorithms view.** Both algorithms search the same maze at once. Play the search, drag the step slider, or step forward and back to see the explored tiles, the frontier and the route form.
 - **Interactive maze.** Move the enemy, move Pac-Man or draw walls, then hover over any tile to read its `h`, `g` and `f` values.
 - **Vintage cartoon theme.** A 1930s cartoon look with ink outlines, aged paper, film grain and hand-drawn characters.
 - **Installable app.** Works offline as a Progressive Web App.
 
-### The arena
+### The arena (duel mode)
 
 <p align="center">
   <img src="assets/arena.svg" alt="Blinky hunts Pac-Man with Greedy and Pinky hunts him with A*" width="100%">
@@ -155,6 +155,8 @@ pathfinder-ai-pacman/
 
 The scripts are plain classic scripts loaded in the order listed in `index.html`, so the site also works when `index.html` is opened directly from disk.
 
+**Where to change things:** the algorithms are in `js/algorithms.js`, the maze in `js/config.js`, the look of the page in `css/style.css`, and the game rules of each mode in `js/duel.js` and `js/play.js`.
+
 ## Run locally
 
 No build step or dependencies are needed.
@@ -182,8 +184,9 @@ To get an Android package (`.apk` or `.aab`) or a Windows installer, paste the l
 
 ## Technology
 
-- HTML5 and CSS3 for the layout and the cartoon theme
-- JavaScript (ES6) for the game, the search algorithms and the animations
+- HTML5 for the page (`index.html`)
+- CSS3 for the cartoon theme (`css/style.css`)
+- JavaScript (ES6) split into small files in `js/`: the search algorithms, the drawing code, the duel, play mode and the algorithms view
 - HTML Canvas for the arena and the step-by-step visualisation
 - A binary heap as the priority queue for both algorithms
 - Web App Manifest and a service worker for installation and offline use
