@@ -14,21 +14,21 @@
   <img src="assets/pinky.svg" alt="Pinky" width="84">
   <img src="assets/inky.svg" alt="Inky" width="84">
   <img src="assets/clyde.svg" alt="Clyde" width="84">
-  <img src="assets/cherry.svg" alt="Cherry" width="84">
+  
 </p>
 
 ## About the project
 
-**Pathfinder** is an interactive, educational web project for the Artificial Intelligence course. It studies how the **main character** of a game can find its own way through a maze, using the Pac-Man maze as the test environment.
+**Pathfinder** is an interactive, educational web project for the Artificial Intelligence course. It studies **how an enemy finds the main character in a maze**, using the Pac-Man maze as the test environment.
 
-Instead of a human steering Pac-Man, the AI chooses the nearest pellet, plans a route that avoids the **enemies** (the ghosts) and replans after every step because the enemies keep moving. Two informed search algorithms compete to produce that route:
+Pac-Man, the **main character**, wanders randomly and eats pellets. The **enemies** must find him, and because he keeps moving they plan a new route after every step. Two informed search algorithms compete to produce that route:
 
-| System | Algorithm | Priority function |
-| --- | --- | --- |
-| 1 | Greedy Best-First Search | `f(n) = h(n)` |
-| 2 | A* Search | `f(n) = g(n) + h(n)` |
+| System | Algorithm | Enemy | Priority function |
+| --- | --- | --- | --- |
+| 1 | Greedy Best-First Search | Blinky (red) | `f(n) = h(n)` |
+| 2 | A* Search | Pinky (pink) | `f(n) = g(n) + h(n)` |
 
-The site lets you watch both algorithms think, step by step, and compare them on the same input.
+The project answers three questions: which algorithm is **faster**, which is **complete**, and which is **optimal**.
 
 ## Live demo
 
@@ -38,65 +38,80 @@ To enable it, go to **Settings > Pages**, choose the `main` branch and the root 
 
 ## Features
 
-- **Pac-Man arena.** The main character is controlled only by the selected algorithm. Switch between Greedy and A* at any moment, choose the number of enemies and show or hide the explored tiles.
-- **Algorithms view.** Both algorithms search the same maze side by side. Play the search, drag the step slider, or step forward and back to see the explored tiles, the frontier and the route form.
-- **Interactive maze.** Move Pac-Man, move the cherry or draw walls, then hover over any tile to read its `h`, `g` and `f` values.
-- **Live comparison charts.** Average nodes expanded, route length and planning time for each algorithm, computed on the same state for a fair comparison.
+- **The arena.** Two identical copies of the maze run side by side. Pac-Man follows exactly the same random path in both, Blinky hunts him with Greedy and Pinky hunts him with A*. A live scoreboard shows who caught him first, the steps to catch, the nodes expanded, the route length and the planning time.
+- **Play yourself.** Steer Pac-Man with the arrow keys, W, A, S, D, a swipe on the phone or on-screen buttons while Blinky (Greedy) and Pinky (A*) hunt you in the same maze, with live statistics for both enemies.
+- **Algorithms view.** Both algorithms search the same maze at once. Play the search, drag the step slider, or step forward and back to see the explored tiles, the frontier and the route form.
+- **Interactive maze.** Move the enemy, move Pac-Man or draw walls, then hover over any tile to read its `h`, `g` and `f` values.
 - **Vintage cartoon theme.** A 1930s cartoon look with ink outlines, aged paper, film grain and hand-drawn characters.
+- **Installable app.** Works offline as a Progressive Web App.
 
-### Arena
+### The arena
 
 <p align="center">
-  <img src="assets/arena.svg" alt="The Pac-Man arena with the A* route to the target pellet" width="80%">
+  <img src="assets/arena.svg" alt="Blinky hunts Pac-Man with Greedy and Pinky hunts him with A*" width="100%">
 </p>
 
-### Greedy versus A* on the same route
+In this example the enemy starts at the top right and Pac-Man waits at the bottom. Greedy expanded 44 tiles and walked a 33-move route, while A* expanded 63 tiles and walked the shortest route of 21 moves.
 
-Pac-Man starts at the bottom left and the cherry is at the centre. Both algorithms received the same maze, start, goal and heuristic.
+### Greedy versus A* on the same route
 
 <p align="center">
   <img src="assets/compare.svg" alt="Greedy explores 32 tiles and finds a 25 move route, A* explores 35 tiles and finds a 15 move route" width="100%">
 </p>
 
-In this example Greedy expanded fewer tiles (32 against 35) but walked a route that is 10 moves longer (25 against 15). A* explored slightly more and returned the shortest route.
+Greedy expanded fewer tiles (32 against 35) but walked a route 10 moves longer (25 against 15). A* explored slightly more and returned the shortest route.
 
 ## How the algorithms work
 
-**Greedy Best-First Search** always opens the tile that looks closest to the goal and ignores the distance already walked. It is fast but can be misled by walls.
+**Greedy Best-First Search** always opens the tile that looks closest to Pac-Man and ignores the distance already walked. It is fast but can be misled by walls.
 
 **A\* Search** adds the real cost so far, `g(n)`, to the estimate `h(n)`. It balances progress against distance left and returns a shortest route when the heuristic never overestimates.
 
 Both use the same heuristic, the Manhattan distance, on a four-direction grid:
 
 ```
-h(n) = |x_n - x_goal| + |y_n - y_goal|
+h(n) = |x_n - x_pacman| + |y_n - y_pacman|
 ```
 
-### Which one is better?
+## Which one is faster, complete and optimal?
 
 | Criterion | Greedy Best-First | A* |
 | --- | --- | --- |
 | Complete | Yes, on this finite maze, because explored tiles are never reopened | Yes, with positive step costs |
 | Optimal | No, the route can be longer than the shortest | Yes, the Manhattan heuristic never overestimates |
-| Speed to a first route | Usually faster, fewer nodes expanded | Usually slower, explores until the route is proven shortest |
-| Time on this maze | O(V log V) with a priority queue | O(V log V) with a priority queue |
+| Faster to compute | Yes, fewer nodes expanded on long routes | No, explores until the route is proven shortest |
+| Faster to catch Pac-Man | No, longer routes | Yes, shorter routes |
+| Time on this maze | O(V log V) | O(V log V) |
 | General worst case | O(b^m) | Exponential in the solution depth |
-| Memory | O(V) | O(V) |
+| Memory | O(V) | O(V) plus a g value per tile |
 
 `V` is the number of tiles, `b` the branching factor and `m` the maximum depth.
 
-**Conclusion.** Greedy is the faster algorithm, both are complete, and only A* is optimal. For a Pac-Man main character the shortest route matters more than the small extra cost, so A* is the better overall choice.
+### Measured results (2,000 hunting rounds)
+
+| Measure | Greedy (Blinky) | A* (Pinky) |
+| --- | --- | --- |
+| Steps to catch Pac-Man (average) | 25.3 | 21.7 |
+| Rounds caught first | 337 | 980 (683 ties) |
+| Plans longer than the shortest route | 26.3% | 0% |
+| Nodes expanded on the first, long plan | 25.9 | 33.3 |
+| Route length of the first plan (moves) | 22.0 | 18.3 |
+| Nodes expanded per plan (average) | 14.5 | 14.6 |
+
+Both algorithms found a route in every case where one existed (5,000 random maps, 0 disagreements), so both are **complete**. Only A* always returned the shortest route, so only A* is **optimal**.
+
+**Conclusion.** Greedy is cheaper to compute on long routes, both are complete, and only A* is optimal. For an enemy that hunts a moving main character, the shortest route catches him sooner, so **A* is the better choice overall**.
 
 ## Fair comparison
 
 Both systems run under identical conditions:
 
-- the same map, start and destination
+- the same maze, the same enemy start tile and the same Pac-Man path in both copies
 - the same movement rules (four directions, cost of one per move)
 - the same Manhattan heuristic
 - the same hardware and testing conditions
 
-They are compared on **nodes expanded**, **route length** and **execution time**.
+They are compared on **nodes expanded**, **route length**, **planning time** and **steps to catch Pac-Man**.
 
 ## Research questions
 
@@ -108,29 +123,37 @@ They are compared on **nodes expanded**, **route length** and **execution time**
 
 | Character | Role in the project |
 | --- | --- |
-| <img src="assets/pacman.svg" width="56" alt="Pac-Man"> Pac-Man | Main character, controlled by the selected algorithm |
-| <img src="assets/blinky.svg" width="56" alt="Blinky"> Blinky | Enemy |
-| <img src="assets/pinky.svg" width="56" alt="Pinky"> Pinky | Enemy |
-| <img src="assets/inky.svg" width="56" alt="Inky"> Inky | Enemy |
-| <img src="assets/clyde.svg" width="56" alt="Clyde"> Clyde | Enemy |
-| <img src="assets/cherry.svg" width="56" alt="Cherry"> Cherry | Goal in the algorithms view |
+| <img src="assets/pacman.svg" width="56" alt="Pac-Man"> Pac-Man | Main character, wanders randomly |
+| <img src="assets/blinky.svg" width="56" alt="Blinky"> Blinky | Enemy, hunts Pac-Man with Greedy Best-First Search |
+| <img src="assets/pinky.svg" width="56" alt="Pinky"> Pinky | Enemy, hunts Pac-Man with A* Search |
+| <img src="assets/inky.svg" width="56" alt="Inky"> Inky | Enemy (appears in the cast only) |
+| <img src="assets/clyde.svg" width="56" alt="Clyde"> Clyde | Enemy (appears in the cast only) |
 
 ## Repository structure
 
 ```
 pathfinder-ai-pacman/
-├── index.html        The complete project: page, game, algorithms and visualisation
-├── manifest.webmanifest   App manifest (name, colours, icons)
-├── sw.js             Service worker for offline use
-├── icons/            App icons
-├── README.md
-└── assets/           Illustrations used in this README
-    ├── banner.svg
-    ├── arena.svg
-    ├── compare.svg
-    ├── team.svg
-    └── pacman.svg, blinky.svg, pinky.svg, inky.svg, clyde.svg, cherry.svg
+├── index.html               Page structure only (no inline CSS or JavaScript)
+├── css/
+│   └── style.css            The vintage cartoon theme
+├── js/
+│   ├── config.js            The maze, colours and small helpers
+│   ├── algorithms.js        Greedy Best-First Search and A* (shared priority queue)
+│   ├── drawing.js           Cartoon drawing: Pac-Man, ghosts, maze, routes
+│   ├── characters.js        Character cards, hero poster, team cards
+│   ├── algorithms-view.js   Both searches side by side, step by step
+│   ├── duel.js              Arena, duel mode (random Pac-Man, two hunters)
+│   ├── play.js              Arena, play mode (you steer Pac-Man) and mode switch
+│   ├── main.js              Start-up
+│   └── pwa.js               Registers the service worker
+├── manifest.webmanifest     App manifest (name, colours, icons)
+├── sw.js                    Service worker for offline use
+├── icons/                   App icons
+├── assets/                  Illustrations used in this README
+└── README.md
 ```
+
+The scripts are plain classic scripts loaded in the order listed in `index.html`, so the site also works when `index.html` is opened directly from disk.
 
 ## Run locally
 

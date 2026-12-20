@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Pathfinder: AI Pathfinder in Video Games</title>
-<meta name="claude:search" content="Pathfinder is an interactive educational site for an Artificial Intelligence course project, drawn in a vintage 1930s cartoon style. A Pac-Man main character navigates a maze using Greedy Best-First Search or A* Search, with a step-by-step algorithms view, live comparison charts and a comparison of completeness, optimality and speed.">
+<meta name="claude:search" content="Pathfinder is an interactive educational site for an Artificial Intelligence course project, drawn in a vintage 1930s cartoon style. Two enemies hunt a randomly wandering Pac-Man in a maze, one using Greedy Best-First Search and one using A* Search, with a step-by-step algorithms view, a live race with statistics, and a comparison of which algorithm is faster, complete and optimal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1C1411">
@@ -13,130 +13,71 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 16 L29 9 A15 15 0 1 0 29 23 Z' fill='%23F6BE2C' stroke='%231C1411' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Josefin+Sans:wght@400;600;700&display=swap">
-<style>
-:root{color-scheme:light;--paper:#F4E7C5;--card:#FBF3DC;--ink:#1C1411;--yel:#F6BE2C;--red:#D6382B;--gr:#7C3AA8;--as:#1F7A3C;--mute:#4A3C30;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:500 17px/1.6 "Josefin Sans",system-ui,sans-serif;background:radial-gradient(ellipse at center,#F7ECCB 50%,#E3CB93 100%) fixed}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-h1,h2,h3{font-family:"Bowlby One",system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0 0 .5em}
-h2{font-size:clamp(1.8rem,4vw,2.6rem)}h3{font-size:1.2rem}
-p{max-width:68ch;margin:0 0 1em;color:var(--mute)}
-a{color:var(--ink)}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.links{display:flex;gap:26px;padding:20px 0;margin:0;max-width:none}
-.links a{font-weight:700;text-decoration:none;border-bottom:3px solid var(--yel)}
-.hero{border-bottom:6px solid var(--ink);background:repeating-conic-gradient(from 0deg at 72% 118%,#F9DA7A 0 6deg,#F4E7C5 6deg 12deg)}
-.hg{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding:24px 0 64px}
-h1{font-size:clamp(2.6rem,7.4vw,5.4rem);color:var(--yel);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink);margin:0 0 .25em;letter-spacing:.01em}
-.sub{font:700 1.35rem "Josefin Sans";color:var(--ink);margin-bottom:.6em}
-.card{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:22px}
-.btn{display:inline-block;padding:10px 20px;border:3px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:700 1rem "Josefin Sans";cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
-.btn:active{transform:translate(3px,3px);box-shadow:none}.btn.y{background:var(--yel)}.btn.r{background:var(--red);color:#fff}
-.btn[aria-pressed=true]{background:var(--ink);color:var(--card)}
-section{padding:72px 0;border-bottom:6px solid var(--ink)}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.cast{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:8px 0 18px}
-.cast figure{margin:0;text-align:center;background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:10px 4px;box-shadow:4px 4px 0 var(--ink)}
-.cast canvas{width:100%;max-width:96px;height:auto}.cast b{display:block;font:400 .95rem "Bowlby One"}.cast span{font-size:.85rem;color:var(--mute)}
-.tag{display:inline-block;font:400 .85rem "Bowlby One";color:#fff;padding:5px 12px;border:3px solid var(--ink);border-radius:999px;margin-bottom:12px}
-.gr{background:var(--gr)}.as{background:var(--as)}
-.f{font:400 1.2rem "Bowlby One";padding:10px 14px;background:var(--paper);border:3px solid var(--ink);border-radius:10px;margin:10px 0;overflow-x:auto}
-ul.s{margin:0 0 .6em;padding-left:20px;color:var(--mute)}ul.s li{margin-bottom:4px}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}
-th,td{text-align:left;padding:10px 12px;border-bottom:2px solid var(--ink);vertical-align:top}th{font:400 .95rem "Bowlby One"}
-td.w{color:var(--as);font-weight:700}td.l{color:var(--red);font-weight:700}
-.vd b{display:block;font:400 1.5rem "Bowlby One";margin:6px 0}.vd p{margin:0;font-size:.95rem}
-.lab{margin-top:36px}
-.tools,.tr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.pn canvas,.cab canvas{width:100%;height:auto;display:block;border:3px solid var(--ink);border-radius:10px;background:var(--paper);touch-action:none}
-.pn .tag{margin-bottom:8px}.st{font-size:.92rem;color:var(--mute);margin:8px 0 0}
-input[type=range]{flex:1;min-width:160px;accent-color:var(--red)}
-.lg{display:flex;flex-wrap:wrap;gap:16px;font-size:.9rem;color:var(--mute);margin:10px 0 0}.lg span::before{content:"";display:inline-block;width:16px;height:16px;border:2px solid var(--ink);border-radius:4px;margin-right:6px;vertical-align:-3px;background:var(--c)}
-.hv{min-height:1.6em;font-weight:700}
-.m{margin-bottom:14px}.ml{font-weight:700;margin-bottom:4px}
-.br{position:relative;height:26px;border:3px solid var(--ink);border-radius:8px;background:var(--paper);margin-bottom:5px;overflow:hidden}
-.br span{position:absolute;inset:0 auto 0 0;border-right:3px solid var(--ink)}.br em{position:absolute;right:8px;top:0;font:700 .9rem/20px "Josefin Sans";font-style:normal}
-.arena{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
-.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--ink);color:var(--card);border-radius:10px 10px 0 0;padding:10px 16px;font:400 1rem "Bowlby One"}
-.hud i{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--yel);border:2px solid var(--card);margin-left:5px;vertical-align:-3px}
-.cab canvas{border-radius:0 0 10px 10px;border-top:0}
-.brains{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-.brain{border:3px solid var(--ink);border-radius:12px;background:var(--card);padding:10px;text-align:left;cursor:pointer;font:700 .9rem "Josefin Sans";color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
-.brain b{display:block;font:400 1.2rem "Bowlby One"}
-.brain[aria-pressed=true]{color:#fff;transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-#ag[aria-pressed=true]{background:var(--gr)}#aa[aria-pressed=true]{background:var(--as)}
-.opt{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px;font-weight:700}
-select{font:700 1rem "Josefin Sans";background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:8px;padding:5px 8px}
-.col{display:flex;flex-direction:column;gap:24px}
-footer{padding:36px 0 44px;border-top:0}footer h3{margin-bottom:16px;text-align:center;font-size:1.3rem}.team{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:700px;margin:0 auto}.mem{margin:0;text-align:center;background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:10px 6px 12px}.mem canvas{width:100%;max-width:64px;height:auto}.mem b{display:block;font:400 .68rem/1.25 "Bowlby One";margin-top:4px}.mem span{display:inline-block;margin-top:6px;font-size:.8rem;padding:1px 10px;border:3px solid var(--ink);border-radius:999px;background:var(--paper);font-weight:700;letter-spacing:.04em}@media(max-width:860px){.team{grid-template-columns:1fr 1fr}}
-@media(max-width:860px){.hg,.g2,.pair,.arena{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.cast{grid-template-columns:repeat(3,1fr)}section{padding:52px 0}}
-</style>
+<link rel="stylesheet" href="css/style.css">
+
 </head>
 <body>
 <header class="hero"><div class="wrap">
 <p class="links"><a href="#background">Background</a><a href="#algorithms">Algorithms</a><a href="#arena">Arena</a></p>
 <div class="hg">
 <div><h1>Pathfinder</h1><p class="sub">AI Pathfinder in Video Games</p>
-<p>A Pac-Man agent plays the game by itself. Two search algorithms, Greedy Best-First Search and A*, compete to plan its route through the maze. Watch them think, then put them to the test.</p>
+<p>How does an enemy find the main character in a maze? Two search algorithms, Greedy Best-First Search and A*, hunt a wandering Pac-Man. Watch how each one thinks, then see which is faster, which is complete and which is optimal.</p>
 <p><a class="btn y" href="#arena">Enter the arena</a> <a class="btn" href="#algorithms">See the algorithms</a></p></div>
-<div class="card" style="padding:8px;background:var(--card)"><canvas id="poster" style="width:100%;height:auto;display:block" aria-label="Pac-Man chased by four ghosts, running toward a cherry"></canvas></div>
+<div class="card" style="padding:8px;background:var(--card)"><canvas id="poster" style="width:100%;height:auto;display:block" aria-label="Four enemies chasing Pac-Man"></canvas></div>
 </div></div></header>
 
 <section id="background"><div class="wrap">
 <h2>Why games need pathfinding</h2>
-<p>Pathfinding finds a route from a start to a destination while avoiding obstacles. Games use it for enemies, companions and any character that has to move on its own. Here, the main character, Pac-Man, is controlled by the AI instead of a player: it picks a pellet, plans the route and replans after every step because the enemies keep moving.</p>
+<p>Pathfinding finds a route from a start to a destination while avoiding obstacles. Games use it constantly, above all to let enemies find and chase the player. In this project the main character, Pac-Man, wanders randomly through the maze, and the enemies must find him. Each enemy plans again after every move because Pac-Man keeps moving.</p>
 <p>The maze is a graph. Every open tile is a node, and every step to a neighbouring tile costs one move.</p>
 <div class="cast" id="cast"></div>
 <div class="g2">
-<div class="card"><h3>The problem</h3><p style="margin:0">Which informed search gives the better route for the main character, and what does it cost in computation? The study compares Greedy Best-First Search with A* in a Pac-Man maze.</p></div>
-<div class="card"><h3>A fair comparison</h3><p style="margin:0">Both algorithms get the same maze, start and goal, the same four-direction moves, the same Manhattan heuristic and the same hardware. Every plan in this site is computed by both on identical input. They are judged on nodes expanded, path length and execution time.</p></div>
+<div class="card"><h3>The problem</h3><p style="margin:0">How does an enemy find the main character in a maze, and which informed search does it better: Greedy Best-First Search or A*? Blinky hunts with Greedy and Pinky hunts with A*.</p></div>
+<div class="card"><h3>A fair comparison</h3><p style="margin:0">Both enemies start on the same tile and hunt the same wandering Pac-Man, whose path is identical in both copies of the maze. They use the same Manhattan heuristic, the same moves and the same hardware. They are judged on nodes expanded, route length, planning time and how quickly they catch Pac-Man.</p></div>
 </div></div></section>
 
 <section id="algorithms"><div class="wrap">
 <h2>The two algorithms</h2>
 <div class="g2">
 <div class="card"><span class="tag gr">System 1</span><h3>Greedy Best-First Search</h3>
-<p>Always opens the tile that looks closest to the goal and ignores the distance already walked. Quick, but easy to mislead.</p>
+<p>Always opens the tile that looks closest to Pac-Man and ignores the distance already walked. Quick, but easy to mislead.</p>
 <div class="f">f(n) = h(n)</div>
-<ul class="s"><li>Put the start in a priority queue ordered by h.</li><li>Take the lowest h, mark it explored.</li><li>Add its free neighbours, then repeat until the goal is taken.</li></ul></div>
+<ul class="s"><li>Put the enemy’s tile in a priority queue ordered by h.</li><li>Take the lowest h, mark it explored.</li><li>Add its free neighbours, then repeat until Pac-Man’s tile is taken.</li></ul></div>
 <div class="card"><span class="tag as">System 2</span><h3>A* Search</h3>
 <p>Adds the real cost so far g(n) to the estimate h(n), so it balances progress made against distance left.</p>
 <div class="f">f(n) = g(n) + h(n)</div>
-<ul class="s"><li>Put the start in a priority queue ordered by g + h.</li><li>Take the lowest f, mark it explored.</li><li>Add neighbours, and update any tile reached by a cheaper route, until the goal is taken.</li></ul></div>
+<ul class="s"><li>Put the enemy’s tile in a priority queue ordered by g + h.</li><li>Take the lowest f, mark it explored.</li><li>Add neighbours, and update any tile reached by a cheaper route, until Pac-Man’s tile is taken.</li></ul></div>
 </div>
 
 <div class="card tw" style="margin-top:28px"><table><thead><tr><th></th><th>Greedy Best-First</th><th>A*</th></tr></thead><tbody>
 <tr><td><b>Complete</b></td><td class="w">Yes, on this finite maze, because it never reopens explored tiles</td><td class="w">Yes, on a finite maze with positive step costs</td></tr>
 <tr><td><b>Optimal</b></td><td class="l">No, its route can be longer than the shortest</td><td class="w">Yes, because Manhattan distance never overestimates on a four-direction grid</td></tr>
-<tr><td><b>Speed to a route</b></td><td class="w">Usually faster, it expands fewer nodes</td><td>Usually slower, it keeps exploring until the route is proven shortest</td></tr>
+<tr><td><b>Speed to a route</b></td><td class="w">Usually faster, it expands fewer nodes on long routes</td><td>Usually slower, it keeps exploring until the route is proven shortest</td></tr>
 <tr><td><b>Time on this maze</b></td><td colspan="2">O(V log V) for both with a priority queue, where V is the number of tiles</td></tr>
 <tr><td><b>General worst case</b></td><td>O(b<sup>m</sup>)</td><td>Exponential in the solution depth d, small with a good heuristic</td></tr>
 <tr><td><b>Memory</b></td><td colspan="2">O(V) for both, since they store the explored tiles and the frontier</td></tr>
 </tbody></table></div>
 
 <div class="g4 vd" style="margin-top:28px">
-<div class="card"><span class="tag gr">Faster</span><b>Greedy</b><p>Finds a first route with fewer expanded nodes in most mazes.</p></div>
+<div class="card"><span class="tag gr">Faster to compute</span><b>Greedy</b><p>Expands fewer nodes to find a first route.</p></div>
 <div class="card"><span class="tag" style="background:var(--ink)">Complete</span><b>Both</b><p>Each one finds a route whenever one exists in this maze.</p></div>
 <div class="card"><span class="tag as">Optimal</span><b>A* only</b><p>It is the only one that guarantees the shortest route.</p></div>
-<div class="card" style="background:var(--yel)"><span class="tag" style="background:var(--red)">Better overall</span><b>A*</b><p>For the main character the shortest route matters more than the small extra cost.</p></div>
+<div class="card" style="background:var(--yel)"><span class="tag" style="background:var(--red)">Better enemy</span><b>A*</b><p>The shortest route catches the main character sooner.</p></div>
 </div>
 
 <div class="lab card">
 <h3>Algorithms</h3>
-<p>Both algorithms search the Pac-Man maze at the same time. Press Play, or drag the slider, to see how each one explores. Pick a tool and click the maze to move Pac-Man, move the cherry or draw walls.</p>
+<p>Both algorithms search the same maze at the same time. Press Play, or drag the slider, to see how each one explores. Pick a tool and click the maze to move the enemy, move Pac-Man or draw walls.</p>
 <div class="tools">
-<button class="btn y" data-tool="start" aria-pressed="true" type="button">Move Pac-Man</button>
-<button class="btn" data-tool="goal" aria-pressed="false" type="button">Move cherry</button>
+<button class="btn y" data-tool="start" aria-pressed="true" type="button">Move enemy</button>
+<button class="btn" data-tool="goal" aria-pressed="false" type="button">Move Pac-Man</button>
 <button class="btn" data-tool="wall" aria-pressed="false" type="button">Draw walls</button>
 <button class="btn" id="tricky" type="button">Find a tricky route</button>
 <button class="btn" id="lreset" type="button">Reset maze</button>
 </div>
 <div class="pair">
-<div class="pn"><span class="tag gr">Greedy Best-First</span><canvas id="lg" aria-label="Greedy search on the maze"></canvas><p class="st" id="sg"></p></div>
-<div class="pn"><span class="tag as">A* Search</span><canvas id="la" aria-label="A* search on the maze"></canvas><p class="st" id="sa"></p></div>
+<div class="pn"><span class="tag gr">Greedy Best-First</span><canvas id="lg" aria-label="Greedy search from the enemy to Pac-Man"></canvas><p class="st" id="sg"></p></div>
+<div class="pn"><span class="tag as">A* Search</span><canvas id="la" aria-label="A* search from the enemy to Pac-Man"></canvas><p class="st" id="sa"></p></div>
 </div>
 <div class="lg"><span style="--c:#CDB3E0">Explored tiles (darker is later)</span><span style="--c:#fff">Frontier, waiting to be explored</span><span style="--c:var(--yel)">Tile being explored</span><span style="--c:var(--ink)">Route</span></div>
 <div class="tr" style="margin-top:16px">
@@ -149,143 +90,48 @@ footer{padding:36px 0 44px;border-top:0}footer h3{margin-bottom:16px;text-align:
 
 <section id="arena"><div class="wrap">
 <h2>The arena</h2>
-<p>Pac-Man is controlled only by the algorithm you choose. It targets the nearest pellet, plans a route that avoids the enemies and replans every step. Switch brains at any moment and watch the charts diverge.</p>
-<div class="arena">
-<div class="cab card" style="padding:0;overflow:hidden">
-<div class="hud"><span>Score <b id="sc">0</b></span><span id="lives"></span><span>Steps <b id="stp">0</b></span></div>
-<canvas id="cv" aria-label="Pac-Man maze controlled by a search algorithm"></canvas>
-<div style="padding:14px 18px"><div class="lg" style="margin:0"><span style="--c:#CDB3E0">Greedy route</span><span style="--c:#A9D6B6">A* route</span><span style="--c:var(--paper)">Target pellet (ringed)</span></div><p id="msg" role="status" style="margin:8px 0 0;font-weight:700;min-height:1.6em"></p></div>
+<p>Choose how to play. In the duel, Pac-Man wanders randomly and two enemies hunt him in two identical mazes, Blinky with Greedy and Pinky with A*, so the only difference is the algorithm. In play mode you steer Pac-Man yourself and both enemies hunt you in the same maze. Each enemy plans again after every move.</p>
+<div class="ctl"><button class="btn y" id="mDuel" type="button" aria-pressed="true">Watch the duel</button><button class="btn" id="mPlay" type="button" aria-pressed="false">Play yourself</button></div>
+<div id="duelWrap">
+<div class="ctl" style="margin-top:16px">
+<button class="btn y" id="play" type="button">Play</button>
+<button class="btn" id="restart" type="button">Restart</button>
+<label><input type="checkbox" id="ex" checked> Show explored tiles</label>
+<b id="rd" style="margin-left:auto"></b>
 </div>
-<div class="col">
-<div class="card"><h3>Choose the brain</h3>
-<div class="brains"><button class="brain" id="ag" aria-pressed="false" type="button"><b>Greedy</b>f(n) = h(n)</button><button class="brain" id="aa" aria-pressed="true" type="button"><b>A*</b>f(n) = g(n) + h(n)</button></div>
-<div class="opt"><label>Enemies <select id="gh"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><label><input type="checkbox" id="ex" checked> Show explored tiles</label></div>
-<button class="btn y" id="play" type="button">Play</button> <button class="btn" id="restart" type="button">Restart</button></div>
-<div class="card"><h3>Live comparison</h3><p style="font-size:.95rem">Average per plan, both algorithms on the same state.</p>
-<div class="lg" style="margin:0 0 12px"><span style="--c:var(--gr)">Greedy</span><span style="--c:var(--as)">A*</span></div><div id="lt2"></div></div>
-</div></div></div></section>
+<div class="duel">
+<div class="cab card" style="padding:0;overflow:hidden"><div class="hud"><span>Blinky</span><span class="t">hunts with Greedy</span></div><canvas id="cg" aria-label="Blinky hunting Pac-Man with Greedy"></canvas><p id="sg2" role="status" style="margin:0;padding:12px 18px;font-weight:700"></p></div>
+<div class="cab card" style="padding:0;overflow:hidden"><div class="hud"><span>Pinky</span><span class="t">hunts with A*</span></div><canvas id="ca" aria-label="Pinky hunting Pac-Man with A*"></canvas><p id="sa2" role="status" style="margin:0;padding:12px 18px;font-weight:700"></p></div>
+</div>
+<div class="lg"><span style="--c:#CDB3E0">Greedy route</span><span style="--c:#A9D6B6">A* route</span><span style="--c:var(--paper)">Explored tiles drawn faintly</span></div>
+<div class="card" style="margin-top:24px"><h3>Live comparison</h3>
+<div class="lg" style="margin:0 0 12px"><span style="--c:var(--gr)">Greedy</span><span style="--c:var(--as)">A*</span></div>
+<div class="g2"><div id="lt2"></div><div><div class="board" id="bd" style="margin:0;flex-direction:column;gap:8px"></div></div></div></div>
+</div>
+<div id="playWrap" hidden>
+<p style="margin-top:16px">Steer Pac-Man with the arrow keys or W, A, S, D, swipe on the maze, or use the buttons. Eat every pellet and avoid the enemies. Blinky hunts you with Greedy and Pinky with A*. They start in different corners, so use the duel for a fair race.</p>
+<div class="ctl"><button class="btn y" id="pplay" type="button">Play</button><button class="btn" id="prestart" type="button">Restart</button><label><input type="checkbox" id="prt" checked> Show enemy routes</label><label><input type="checkbox" id="pex"> Show explored tiles</label></div>
+<div class="arena">
+<div class="cab card" style="padding:0;overflow:hidden"><div class="hud"><span>Score <b id="psc">0</b></span><span id="plv"></span><span class="t">Arrow keys or swipe</span></div><canvas id="cp" tabindex="0" aria-label="Play Pac-Man with the arrow keys while Blinky and Pinky hunt you"></canvas><p id="pmsg" role="status" style="margin:0;padding:12px 18px;font-weight:700;min-height:3em"></p>
+<div class="dpad"><span></span><button class="btn" data-dir="3" type="button">Up</button><span></span><button class="btn" data-dir="2" type="button">Left</button><button class="btn" data-dir="1" type="button">Down</button><button class="btn" data-dir="0" type="button">Right</button></div></div>
+<div class="card"><h3>Who is hunting you</h3>
+<div class="lg" style="margin:0 0 12px"><span style="--c:var(--gr)">Blinky: Greedy</span><span style="--c:var(--as)">Pinky: A*</span></div><div id="lt3"></div><div class="board" id="bd2" style="flex-direction:column;gap:8px"></div></div>
+</div></div>
+</div></section>
 
 <footer><div class="wrap">
 <h3>Team Members</h3>
 <div class="team" id="team"></div>
 </div></footer>
 
-<script>
-const MAP=["###################","#........#........#","#.###.##.#.##.###.#","#.................#","#.###.#.###.#.###.#","#.....#.....#.....#","#####.###.###.#####","#.................#","#.###.#.###.#.###.#","#.#...#.....#...#.#","#.#.###.###.###.#.#","#.................#","#.##.#########.##.#","#.................#","###################"];
-const R=MAP.length,C=MAP[0].length,D=[[1,0],[-1,0],[0,1],[0,-1]],DPR=2;
-const WALL=new Uint8Array(R*C);MAP.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')WALL[y*C+x]=1}));
-const INK='#1C1411',PAPER='#F6EBCB',BLUE='#8FBBD0',GR='#7C3AA8',AS='#1F7A3C',GC=['#E5382B','#F59CC8','#4FC8E8','#F5A02B'];
-const $=id=>document.getElementById(id),ix=p=>p.y*C+p.x;
-class Heap{constructor(){this.a=[]}get size(){return this.a.length}
-push(k,v){const a=this.a;a.push([k,v]);let i=a.length-1;while(i>0){const p=(i-1)>>1;if(a[p][0]<=a[i][0])break;[a[p],a[i]]=[a[i],a[p]];i=p}}
-pop(){const a=this.a,t=a[0],l=a.pop();if(a.length){a[0]=l;let i=0;for(;;){let m=i,L=2*i+1,Q=L+1;if(L<a.length&&a[L][0]<a[m][0])m=L;if(Q<a.length&&a[Q][0]<a[m][0])m=Q;if(m===i)break;[a[m],a[i]]=[a[i],a[m]];i=m}}return t}}
-function search(W,H,blk,s,g,mode){
-const t0=performance.now(),N=W*H,gs=new Float64Array(N).fill(Infinity),par=new Int32Array(N).fill(-1),cl=new Uint8Array(N),ord=new Int32Array(N).fill(-1),disc=new Int32Array(N).fill(-1),pc=new Int32Array(N).fill(-1),seen=[];
-const gx=g%W,gy=(g/W)|0,h=i=>Math.abs(i%W-gx)+Math.abs(((i/W)|0)-gy);
-const hp=new Heap();gs[s]=0;disc[s]=0;hp.push(0,s);let found=false;
-while(hp.size){const u=hp.pop()[1];if(cl[u])continue;cl[u]=1;ord[u]=seen.length;pc[u]=par[u];seen.push(u);if(u===g){found=true;break}
-const ux=u%W,uy=(u/W)|0;
-for(const[dx,dy]of D){const x=ux+dx,y=uy+dy;if(x<0||y<0||x>=W||y>=H)continue;const v=y*W+x;if(blk[v]||cl[v])continue;
-if(mode==='greedy'){if(par[v]<0&&v!==s){par[v]=u;gs[v]=gs[u]+1;disc[v]=seen.length;hp.push(h(v)*1e4,v)}}
-else{const ng=gs[u]+1;if(ng<gs[v]){gs[v]=ng;par[v]=u;if(disc[v]<0)disc[v]=seen.length;hp.push((ng+h(v))*1e4+h(v),v)}}}}
-let path=null;if(found){path=[g];while(path[0]!==s)path.unshift(par[path[0]])}
-return{path,ex:seen.length,us:(performance.now()-t0)*1000,seen,ord,disc,pc,gs}}
-/* drawing */
-function setup(cv,w,h){cv.width=w*DPR;cv.height=h*DPR;const k=cv.getContext('2d');k.setTransform(DPR,0,0,DPR,0,0);k.lineJoin='round';k.lineCap='round';cv.k=k;return k}
-function pacman(k,x,y,r,d,m){const a=d*Math.PI/2;k.fillStyle='#F6BE2C';k.strokeStyle=INK;k.lineWidth=3;k.beginPath();k.moveTo(x,y);k.arc(x,y,r,a+m,a+2*Math.PI-m);k.closePath();k.fill();k.stroke();
-const ea=Math.cos(a)>=0?a-1:a+1,ex=x+Math.cos(ea)*r*.45,ey=y+Math.sin(ea)*r*.45;k.fillStyle='#fff';k.beginPath();k.ellipse(ex,ey,r*.17,r*.22,0,0,7);k.fill();k.lineWidth=2;k.stroke();k.fillStyle=INK;k.beginPath();k.arc(ex+Math.cos(a)*r*.06,ey+Math.sin(a)*r*.06,r*.08,0,7);k.fill()}
-function ghost(k,x,y,r,c,lx,ly){k.fillStyle=c;k.strokeStyle=INK;k.lineWidth=3;k.beginPath();k.arc(x,y,r,Math.PI,0);k.lineTo(x+r,y+r*.95);[[.66,.6],[.33,.95],[0,.6],[-.33,.95],[-.66,.6],[-1,.95]].forEach(([a,b])=>k.lineTo(x+r*a,y+r*b));k.closePath();k.fill();k.stroke();
-for(const s of[-1,1]){const ex=x+s*r*.38,ey=y-r*.15;k.fillStyle='#fff';k.lineWidth=2;k.beginPath();k.ellipse(ex,ey,r*.26,r*.34,0,0,7);k.fill();k.stroke();k.fillStyle=INK;k.beginPath();k.arc(ex+lx*r*.12,ey+ly*r*.14,r*.12,0,7);k.fill()}}
-function cherry(k,x,y,r){k.strokeStyle=INK;k.lineWidth=3;k.beginPath();k.moveTo(x-r*.45,y+r*.3);k.quadraticCurveTo(x-r*.2,y-r*.7,x+r*.3,y-r*.9);k.moveTo(x+r*.45,y+r*.45);k.quadraticCurveTo(x+r*.5,y-r*.5,x+r*.3,y-r*.9);k.stroke();
-k.fillStyle='#4CAF50';k.beginPath();k.ellipse(x+r*.55,y-r*.85,r*.3,r*.15,-.4,0,7);k.fill();k.lineWidth=2;k.stroke();k.fillStyle='#D6382B';k.lineWidth=3;for(const[a,b]of[[-.45,.35],[.45,.5]]){k.beginPath();k.arc(x+r*a,y+r*b,r*.42,0,7);k.fill();k.stroke()}}
-function maze(k,cs,W){k.fillStyle=PAPER;k.fillRect(0,0,C*cs,R*cs);k.fillStyle=BLUE;
-for(let y=0;y<R;y++)for(let x=0;x<C;x++)if(W[y*C+x])k.fillRect(x*cs,y*cs,cs,cs);
-k.strokeStyle=INK;k.lineWidth=3;k.beginPath();const w=(x,y)=>x<0||y<0||x>=C||y>=R||W[y*C+x];
-for(let y=0;y<R;y++)for(let x=0;x<C;x++)if(W[y*C+x]){const X=x*cs,Y=y*cs;
-if(y>0&&!w(x,y-1)){k.moveTo(X,Y);k.lineTo(X+cs,Y)}if(y<R-1&&!w(x,y+1)){k.moveTo(X,Y+cs);k.lineTo(X+cs,Y+cs)}
-if(x>0&&!w(x-1,y)){k.moveTo(X,Y);k.lineTo(X,Y+cs)}if(x<C-1&&!w(x+1,y)){k.moveTo(X+cs,Y);k.lineTo(X+cs,Y+cs)}}k.stroke()}
-function route(k,cs,p,col,w,dash){k.lineCap='round';k.setLineDash(dash||[]);for(const[c,l]of[[INK,w+4],[col,w]]){k.strokeStyle=c;k.lineWidth=l;k.beginPath();p.forEach((i,j)=>{const X=(i%C+.5)*cs,Y=((i/C|0)+.5)*cs;j?k.lineTo(X,Y):k.moveTo(X,Y)});k.stroke()}k.setLineDash([]);k.lineWidth=3}
-/* characters */
-const CAST=[['Pac-Man','Main character'],['Blinky','Enemy'],['Pinky','Enemy'],['Inky','Enemy'],['Clyde','Enemy'],['Cherry','Goal']];
-$('cast').innerHTML=CAST.map((c,i)=>`<figure><canvas data-i="${i}"></canvas><b>${c[0]}</b><span>${c[1]}</span></figure>`).join('');
-document.querySelectorAll('#cast canvas').forEach(cv=>{const i=+cv.dataset.i,k=setup(cv,96,84);i===0?pacman(k,48,44,32,0,.4):i===5?cherry(k,48,48,34):ghost(k,48,42,32,GC[i-1],0,0)});
-{const k=setup($('poster'),520,300);k.fillStyle='rgba(28,20,17,.12)';for(const x of[70,150,230,310,400,480]){k.beginPath();k.ellipse(x,262,x===400?46:32,8,0,0,7);k.fill()}
-GC.forEach((c,i)=>ghost(k,70+i*80,205,34,c,1,0));pacman(k,400,200,46,0,.4);cherry(k,480,205,30)}
-const TEAM=[['ALAA HIRZALLAH','202410590',null],['MOHAMED ELSAYEDAHMAD','202410100','#E5382B'],['YOUSEF OBIDAT','202410138','#4FC8E8'],['EMRAN MAHAFDAH','202420288','#F59CC8']];
-$('team').innerHTML=TEAM.map((m,i)=>`<figure class="mem"><canvas data-m="${i}"></canvas><b>${m[0]}</b><span>${m[1]}</span></figure>`).join('');
-document.querySelectorAll('#team canvas').forEach(cv=>{const m=TEAM[+cv.dataset.m],k=setup(cv,110,96);k.fillStyle='rgba(28,20,17,.12)';k.beginPath();k.ellipse(55,86,34,7,0,0,7);k.fill();m[2]?ghost(k,55,48,36,m[2],0,.3):pacman(k,55,50,38,0,.4)});
-/* lab */
-const LC=26;let lw=WALL.slice(),lsx=4*1+13*C,lgx=11+5*C,step=0,tool='start',lres={},painting=null,lt=null;
-const lG=setup($('lg'),C*LC,R*LC),lA=setup($('la'),C*LC,R*LC);
-function recompute(){lres={g:search(C,R,lw,lsx,lgx,'greedy'),a:search(C,R,lw,lsx,lgx,'astar')};const tot=Math.max(lres.g.ex,lres.a.ex);$('ls').max=tot;step=0;$('ls').value=0;stopL();labDraw();report()}
-function panel(k,res,col,id){const cs=LC,tot=res.ex,st=Math.min(step,tot);maze(k,cs,lw);let fr=0;
-for(let j=0;j<st;j++){const i=res.seen[j];k.globalAlpha=.2+.45*j/Math.max(tot,1);k.fillStyle=col;k.fillRect((i%C)*cs+2,(i/C|0)*cs+2,cs-4,cs-4)}k.globalAlpha=1;
-k.fillStyle='#fff';k.lineWidth=2;k.strokeStyle=INK;for(let i=0;i<R*C;i++)if(res.disc[i]>=0&&res.disc[i]<=st&&!(res.ord[i]>=0&&res.ord[i]<st)){fr++;k.beginPath();k.arc((i%C+.5)*cs,((i/C|0)+.5)*cs,cs*.2,0,7);k.fill();k.stroke()}
-let p=null;if(st>=tot&&res.path)p=res.path;else if(st>0){p=[];let u=res.seen[st-1];while(u>=0){p.unshift(u);u=res.pc[u]}}
-if(p)route(k,cs,p,col,5);
-if(st>0&&st<tot){const i=res.seen[st-1];k.fillStyle='#F6BE2C';k.beginPath();k.arc((i%C+.5)*cs,((i/C|0)+.5)*cs,cs*.3,0,7);k.fill();k.stroke()}
-pacman(k,(lsx%C+.5)*cs,((lsx/C|0)+.5)*cs,cs*.4,0,.35);cherry(k,(lgx%C+.5)*cs,((lgx/C|0)+.5)*cs+2,cs*.4);
-const done=st>=tot;$(id).textContent=`Explored ${st} of ${tot}. Frontier ${fr}. `+(done?(res.path?`Route found: ${res.path.length-1} moves.`:'No route exists.'):'Searching.');}
-function labDraw(){panel(lG,lres.g,GR,'sg');panel(lA,lres.a,AS,'sa');$('lt').textContent=`Step ${Math.min(step,+$('ls').max)} / ${$('ls').max}`}
-function bar(l,g,a){const m=Math.max(g,a,1);return`<div class="m"><div class="ml">${l}</div><div class="br"><span style="width:${g/m*100}%;background:var(--gr)"></span><em>${g}</em></div><div class="br"><span style="width:${a/m*100}%;background:var(--as)"></span><em>${a}</em></div></div>`}
-function report(){const g=lres.g,a=lres.a;if(!g.path||!a.path){$('lbars').innerHTML='';$('verdict').textContent='No route exists between Pac-Man and the cherry. Remove a wall to open one.';return}
-const lg=g.path.length-1,la=a.path.length-1;$('lbars').innerHTML=bar('Nodes expanded',g.ex,a.ex)+bar('Route length (moves)',lg,la);
-const dn=g.ex-a.ex,dl=lg-la;
-$('verdict').textContent=`Greedy expanded ${g.ex} tiles and A* expanded ${a.ex}, so ${dn<0?`Greedy did ${-dn} fewer expansions and reached the cherry sooner`:dn>0?`A* did ${dn} fewer expansions here, which can happen when a wall misleads Greedy`:'both did the same work'}. The route was ${dl>0?`${dl} moves longer with Greedy: it is complete but not optimal`:'equally short for both in this case'}, while A* always returns a shortest route.`}
-function cellAt(e,cv){const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*C),y=Math.floor((e.clientY-r.top)/r.height*R);return x<0||y<0||x>=C||y>=R?-1:y*C+x}
-function apply(i){if(i<0||lw[i]&&tool!=='wall')return;
-if(tool==='start'&&i!==lgx)lsx=i;else if(tool==='goal'&&i!==lsx)lgx=i;else if(tool==='wall'&&i!==lsx&&i!==lgx){if(painting===null)painting=lw[i]?0:1;if(lw[i]===painting)return;lw[i]=painting}else return;recompute()}
-function info(i){if(i<0||lw[i]){$('hv').textContent='Hover over an open tile to read its h, g and f values.';return}
-const h=Math.abs(i%C-lgx%C)+Math.abs((i/C|0)-(lgx/C|0)),t=r=>r.ord[i]>=0?`explored #${r.ord[i]+1}`:r.disc[i]>=0?'in the frontier':'never reached';
-$('hv').textContent=`Tile (${i%C}, ${i/C|0}): h = ${h}. Greedy f = ${h}, ${t(lres.g)}. A* g = ${lres.a.gs[i]<1e9?lres.a.gs[i]:'-'}, f = ${lres.a.gs[i]<1e9?lres.a.gs[i]+h:'-'}, ${t(lres.a)}.`}
-for(const cv of[$('lg'),$('la')]){cv.addEventListener('pointerdown',e=>{painting=null;cv.setPointerCapture(e.pointerId);cv.dn=1;apply(cellAt(e,cv))});cv.addEventListener('pointermove',e=>{const i=cellAt(e,cv);if(cv.dn)apply(i);info(i)});cv.addEventListener('pointerup',()=>{cv.dn=0;painting=null})}
-document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.toggle('y',x===b)})});
-function stopL(){clearInterval(lt);lt=null;$('lp').textContent='Play'}
-$('lp').onclick=()=>{if(lt)return stopL();const tot=+$('ls').max;if(step>=tot)step=0;$('lp').textContent='Pause';lt=setInterval(()=>{if(step>=tot){stopL();return}step++;$('ls').value=step;labDraw()},70)};
-$('lb').onclick=()=>{stopL();step=Math.max(0,step-1);$('ls').value=step;labDraw()};
-$('lf').onclick=()=>{stopL();step=Math.min(+$('ls').max,step+1);$('ls').value=step;labDraw()};
-$('ls').oninput=e=>{stopL();step=+e.target.value;labDraw()};
-$('lreset').onclick=()=>{lw=WALL.slice();lsx=4+13*C;lgx=11+5*C;recompute()};
-$('tricky').onclick=()=>{const o=[];for(let i=0;i<R*C;i++)if(!lw[i])o.push(i);let best=null;for(let t=0;t<300;t++){const s=o[Math.random()*o.length|0],g=o[Math.random()*o.length|0];if(s===g)continue;const a=search(C,R,lw,s,g,'astar');if(!a.path||a.path.length<12)continue;const b=search(C,R,lw,s,g,'greedy');if(b.path&&b.path.length>a.path.length){best=[s,g];break}}
-if(best){lsx=best[0];lgx=best[1];recompute()}};
-/* arena */
-const CS=32,cv=$('cv'),cx=setup(cv,C*CS,R*CS);
-let pac,ghosts,pellets,score,lives,steps,alg='astar',run=false,timer,last=null,tk=0,done=false,ST;
-const zero=()=>({n:0,e:0,l:0,t:0}),md=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
-function reset(){pac={x:9,y:7,d:0};pellets=new Set();const q=[ix(pac)],vis=new Set(q);while(q.length){const u=q.pop();if(MAP[(u/C)|0][u%C]==='.')pellets.add(u);for(const[dx,dy]of D){const v=u+dy*C+dx;if(!WALL[v]&&!vis.has(v)){vis.add(v);q.push(v)}}}
-pellets.delete(ix(pac));score=0;lives=3;steps=0;last=null;tk=0;done=false;ST={greedy:zero(),astar:zero()};spawn();hud('');draw();stats()}
-function spawn(){const n=+$('gh').value,sp=[[17,1],[1,13],[17,13],[1,1]];ghosts=sp.slice(0,n).map(([x,y])=>({x,y,px:-1,py:-1}));pac.x=9;pac.y=7}
-function hud(t){$('msg').textContent=t;$('sc').textContent=score;$('stp').textContent=steps;$('lives').innerHTML='<i></i>'.repeat(Math.max(lives,0))||'No lives'}
-function blocked(adj){const b=WALL.slice();for(const g of ghosts){b[ix(g)]=1;if(adj)for(const[dx,dy]of D){const v=ix(g)+dy*C+dx;if(!WALL[v])b[v]=1}}b[ix(pac)]=0;return b}
-function plan(){let best=-1,bd=1e9;for(const p of pellets){const d=Math.abs(p%C-pac.x)+Math.abs((p/C|0)-pac.y);if(d<bd){bd=d;best=p}}if(best<0)return null;
-for(const adj of[true,false]){const b=blocked(adj);if(b[best])continue;const rg=search(C,R,b,ix(pac),best,'greedy'),ra=search(C,R,b,ix(pac),best,'astar');
-if(rg.path&&ra.path){for(const[k,r]of[['greedy',rg],['astar',ra]]){const s=ST[k];s.n++;s.e+=r.ex;s.l+=r.path.length-1;s.t+=r.us}return{greedy:rg,astar:ra,target:best}}}return null}
-function gstep(g){const o=D.map(([dx,dy])=>({x:g.x+dx,y:g.y+dy})).filter(p=>!WALL[ix(p)]);let nb=o.filter(p=>!(p.x===g.px&&p.y===g.py));if(!nb.length)nb=o;
-const c=Math.random()<.55?nb.reduce((a,b)=>md(a,pac)<=md(b,pac)?a:b):nb[Math.random()*nb.length|0];g.px=g.x;g.py=g.y;g.x=c.x;g.y=c.y}
-const hit=()=>ghosts.some(g=>g.x===pac.x&&g.y===pac.y);
-function die(){lives--;if(lives<=0){done=true;stop();hud('Game over. Press Restart.');return}spawn();hud('Caught by an enemy.')}
-function tick(){if(done)return;tk++;last=plan();
-if(last){const p=last[alg].path;if(p.length>1){const n=p[1],nx=n%C,ny=n/C|0;pac.d=nx>pac.x?0:nx<pac.x?2:ny>pac.y?1:3;pac.x=nx;pac.y=ny;steps++;if(pellets.delete(n))score+=10}}
-if(hit()){die();draw();stats();return}
-if(!pellets.size){done=true;stop();hud('Maze cleared by '+(alg==='astar'?'A*':'Greedy')+'.');draw();stats();return}
-if(tk%3)ghosts.forEach(gstep);if(hit())die();else hud('');draw();stats()}
-function draw(){const k=cx,cs=CS;maze(k,cs,WALL);
-if(last&&$('ex').checked){k.globalAlpha=.3;k.fillStyle=alg==='astar'?AS:GR;for(const i of last[alg].seen)k.fillRect((i%C)*cs+4,(i/C|0)*cs+4,cs-8,cs-8);k.globalAlpha=1}
-if(last){const o=alg==='astar'?'greedy':'astar';route(k,cs,last[o].path,o==='astar'?AS:GR,2,[2,7]);route(k,cs,last[alg].path,alg==='astar'?AS:GR,5)}
-k.fillStyle='#C9852B';k.strokeStyle=INK;k.lineWidth=1.5;for(const p of pellets){k.beginPath();k.arc((p%C+.5)*cs,((p/C|0)+.5)*cs,3.4,0,7);k.fill();k.stroke()}
-if(last){const t=last.target;k.strokeStyle=INK;k.lineWidth=3;k.beginPath();k.arc((t%C+.5)*cs,((t/C|0)+.5)*cs,9,0,7);k.stroke()}
-ghosts.forEach((g,i)=>{let lx=pac.x-g.x,ly=pac.y-g.y;const m=Math.hypot(lx,ly)||1;ghost(k,(g.x+.5)*cs,(g.y+.5)*cs,cs*.4,GC[i],lx/m,ly/m)});
-pacman(k,(pac.x+.5)*cs,(pac.y+.5)*cs,cs*.42,pac.d,steps%2?.12:.4)}
-function stats(){const f=(s,key)=>s.n?+(s[key]/s.n).toFixed(key==='t'?0:1):0,row=(l,key)=>{const g=f(ST.greedy,key),a=f(ST.astar,key),m=Math.max(g,a,1);return`<div class="m"><div class="ml">${l}</div><div class="br"><span style="width:${g/m*100}%;background:var(--gr)"></span><em>${g}</em></div><div class="br"><span style="width:${a/m*100}%;background:var(--as)"></span><em>${a}</em></div></div>`};
-$('lt2').innerHTML=row('Nodes expanded','e')+row('Route length (moves)','l')+row('Planning time (µs)','t')}
-function go(){run=true;$('play').textContent='Pause';timer=setInterval(tick,130)}
-function stop(){run=false;$('play').textContent='Play';clearInterval(timer)}
-$('play').onclick=()=>{if(done)reset();run?stop():go()};
-$('restart').onclick=()=>{stop();reset()};
-const setAlg=a=>{alg=a;$('ag').setAttribute('aria-pressed',a==='greedy');$('aa').setAttribute('aria-pressed',a==='astar');draw()};
-$('ag').onclick=()=>setAlg('greedy');$('aa').onclick=()=>setAlg('astar');$('ex').onchange=draw;$('gh').onchange=()=>{stop();reset()};
-recompute();reset();
-</script>
-<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script src="js/config.js"></script>
+<script src="js/algorithms.js"></script>
+<script src="js/drawing.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/algorithms-view.js"></script>
+<script src="js/duel.js"></script>
+<script src="js/play.js"></script>
+<script src="js/main.js"></script>
+<script src="js/pwa.js"></script>
 </body>
 </html>
