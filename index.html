@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Pathfinder: AI Pathfinder in Video Games</title>
-<meta name="claude:search" content="Pathfinder is an interactive educational site for an Artificial Intelligence course project, drawn in a vintage 1930s cartoon style. Two enemies hunt a randomly wandering Pac-Man in a maze, one using Greedy Best-First Search and one using A* Search, with a step-by-step algorithms view, a live race with statistics, and a comparison of which algorithm is faster, complete and optimal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1C1411">
@@ -11,126 +10,208 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pathfinder">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 16 L29 9 A15 15 0 1 0 29 23 Z' fill='%23F6BE2C' stroke='%231C1411' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="icons/icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Josefin+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
-
 </head>
 <body>
 <header class="hero"><div class="wrap">
-<p class="links"><a href="#background">Background</a><a href="#algorithms">Algorithms</a><a href="#arena">Arena</a></p>
+<p class="links"><a href="#introduction">Introduction</a><a href="#greedy">Greedy</a><a href="#astar">A*</a><a href="#arena">Arena</a><a href="#comparison">Comparison</a><a href="#conclusion">Conclusion</a></p>
 <div class="hg">
 <div><h1>Pathfinder</h1><p class="sub">AI Pathfinder in Video Games</p>
-<p>How does an enemy find the main character in a maze? Two search algorithms, Greedy Best-First Search and A*, hunt a wandering Pac-Man. Watch how each one thinks, then see which is faster, which is complete and which is optimal.</p>
-<p><a class="btn y" href="#arena">Enter the arena</a> <a class="btn" href="#algorithms">See the algorithms</a></p></div>
-<div class="card" style="padding:8px;background:var(--card)"><canvas id="poster" style="width:100%;height:auto;display:block" aria-label="Four enemies chasing Pac-Man"></canvas></div>
+<p>How does an enemy find the main character in a maze? Two search algorithms, Greedy Best-First Search and A*, take on the job. Watch each one think, node by node, then chase Pac-Man with them.</p>
+<p><a class="btn y" href="#introduction">Start here</a> <a class="btn" href="#arena">Go to the arena</a></p></div>
+<div class="card"><h3>The two algorithms</h3>
+<p><span class="tag gr">Greedy enemy</span> Greedy Best-First Search</p>
+<p><span class="tag as">A* enemy</span> A* Search</p>
+<h3 style="margin-top:18px">Three questions</h3>
+<ol class="s"><li>Which one is faster?</li><li>Which one is complete?</li><li>Which one is optimal?</li></ol></div>
 </div></div></header>
 
-<section id="background"><div class="wrap">
-<h2>Why games need pathfinding</h2>
-<p>Pathfinding finds a route from a start to a destination while avoiding obstacles. Games use it constantly, above all to let enemies find and chase the player. In this project the main character, Pac-Man, wanders randomly through the maze, and the enemies must find him. Each enemy plans again after every move because Pac-Man keeps moving.</p>
-<p>The maze is a graph. Every open tile is a node, and every step to a neighbouring tile costs one move.</p>
-<div class="cast" id="cast"></div>
+<main>
+<section id="introduction"><div class="wrap">
+<h2>Introduction</h2>
+<p class="lead">Video games need enemies that can find the player. To do that, an enemy needs a route through the map that goes around the walls. Finding that route is called path finding, and it is one of the classic problems of Artificial Intelligence in games.</p>
 <div class="g2">
-<div class="card"><h3>The problem</h3><p style="margin:0">How does an enemy find the main character in a maze, and which informed search does it better: Greedy Best-First Search or A*? Blinky hunts with Greedy and Pinky hunts with A*.</p></div>
-<div class="card"><h3>A fair comparison</h3><p style="margin:0">Both enemies start on the same tile and hunt the same wandering Pac-Man, whose path is identical in both copies of the maze. They use the same Manhattan heuristic, the same moves and the same hardware. They are judged on nodes expanded, route length, planning time and how quickly they catch Pac-Man.</p></div>
-</div></div></section>
+<div class="card"><span class="tag">The problem</span><h3>How does an enemy find the main character?</h3><p style="margin:0">In a Pac-Man maze the enemy stands on one tile and the main character on another. The enemy must find a route between them around the walls. Because the main character keeps moving, the enemy must find a new route after every step.</p></div>
+<div class="card"><span class="tag">Our setting</span><h3>The maze is a graph</h3><p style="margin:0">Every open tile is a node, and every move to a neighbouring tile costs 1. The maze has 143 open nodes. The enemy’s tile is the start and Pac-Man’s tile is the goal.</p></div>
+</div>
+<h3 style="margin-top:36px">How the problem is solved</h3>
+<div class="steps">
+<div class="step"><b class="n">1</b><p><b>Model.</b> Turn the maze into a graph of tiles.</p></div>
+<div class="step"><b class="n">2</b><p><b>Search.</b> Run a search algorithm from the enemy’s tile to Pac-Man’s tile.</p></div>
+<div class="step"><b class="n">3</b><p><b>Move.</b> The enemy moves one node along the route it found.</p></div>
+<div class="step"><b class="n">4</b><p><b>Repeat.</b> Pac-Man has moved, so search again.</p></div>
+</div>
+<p style="margin-top:18px">The only thing we change is step 2. We compare two algorithms for it.</p>
+</div></section>
 
-<section id="algorithms"><div class="wrap">
-<h2>The two algorithms</h2>
+<section id="algorithms" class="alt"><div class="wrap">
+<h2>The algorithms: an overview</h2>
+<p class="lead">Greedy Best-First Search and A* are both informed searches. They use a guess about the distance that is left to decide which tile to look at next. They differ in one thing: what they use to choose.</p>
+<div class="g4">
+<div class="concept"><h4>Open list</h4><p>Tiles the search has discovered but not visited yet. The algorithm always takes the best one.</p></div>
+<div class="concept"><h4>Visited nodes</h4><p>Tiles already taken from the open list. The number of visited nodes is the cost of a search.</p></div>
+<div class="concept"><h4>h(n), the guess</h4><p>Manhattan distance to Pac-Man: columns apart plus rows apart. It ignores walls.</p></div>
+<div class="concept"><h4>g(n), the cost so far</h4><p>Moves walked from the enemy to tile n along the route found. Only A* uses it.</p></div>
+</div>
+<h3 style="margin-top:32px">How they work</h3>
+<div class="card"><ol class="s" style="margin:0">
+<li>Put the enemy’s tile in the open list.</li>
+<li>Take the <b>best</b> tile out of the open list and mark it as visited.</li>
+<li>If it is Pac-Man’s tile, stop. Follow the parent links back to build the route.</li>
+<li>Otherwise add its free neighbours to the open list.</li>
+<li>Repeat. If the open list becomes empty, there is no route.</li></ol></div>
+<div class="g2" style="margin-top:24px">
+<div class="card"><span class="tag gr">Greedy enemy</span><h3>Best = lowest h</h3><div class="f">f(n) = h(n)</div><p style="margin:0">It takes the tile that looks closest to Pac-Man.</p></div>
+<div class="card"><span class="tag as">A* enemy</span><h3>Best = lowest g + h</h3><div class="f">f(n) = g(n) + h(n)</div><p style="margin:0">It takes the tile with the lowest total of the cost so far and the guess.</p></div>
+</div>
+</div></section>
+
+<section id="greedy"><div class="wrap">
+<span class="tag gr">Greedy enemy</span>
+<h2>Greedy Best-First Search</h2>
 <div class="g2">
-<div class="card"><span class="tag gr">System 1</span><h3>Greedy Best-First Search</h3>
-<p>Always opens the tile that looks closest to Pac-Man and ignores the distance already walked. Quick, but easy to mislead.</p>
+<div class="card"><h3>How it works</h3>
 <div class="f">f(n) = h(n)</div>
-<ul class="s"><li>Put the enemy’s tile in a priority queue ordered by h.</li><li>Take the lowest h, mark it explored.</li><li>Add its free neighbours, then repeat until Pac-Man’s tile is taken.</li></ul></div>
-<div class="card"><span class="tag as">System 2</span><h3>A* Search</h3>
-<p>Adds the real cost so far g(n) to the estimate h(n), so it balances progress made against distance left.</p>
+<p>It always visits the open tile that looks closest to Pac-Man. It does not care how far the enemy has already walked.</p>
+<ol class="s" style="margin:0"><li>Take the open tile with the lowest h.</li><li>Visit it and add its free neighbours.</li><li>Repeat until Pac-Man’s tile is taken.</li></ol></div>
+<div class="card"><h3>What to know</h3>
+<span class="chip yes">Complete: yes</span><span class="chip no">Optimal: no</span><span class="chip yes">Visits few nodes</span>
+<ul class="s" style="margin:0"><li><b>Strength:</b> it visits few nodes, so it computes long routes quickly.</li><li><b>Weakness:</b> a wall can mislead it into a longer route. In the maze below it can walk 25 moves where 15 are enough.</li></ul></div>
+</div>
+<div class="viewer card" data-mode="greedy">
+<div class="vh"><span class="tag gr">Greedy enemy</span><h3>Watch it think, node by node</h3></div>
+<p>Press <b>Next node</b> to visit one tile at a time. The number on a tile shows the order in which it was visited. You can also move the enemy, move Pac-Man or draw walls.</p>
+<div class="tools"><button class="btn sm" data-tool="start" aria-pressed="true" type="button">Move enemy</button><button class="btn sm" data-tool="goal" aria-pressed="false" type="button">Move Pac-Man</button><button class="btn sm" data-tool="wall" aria-pressed="false" type="button">Draw walls</button><button class="btn sm" data-act="tricky" type="button">Find a tricky route</button><button class="btn sm" data-act="maze-reset" type="button">Reset maze</button></div>
+<div class="vgrid">
+<div><canvas data-role="cv" aria-label="Greedy enemy searching the maze, one node at a time"></canvas>
+<div class="ctl"><button class="btn acc" data-role="next" type="button">Next node</button><button class="btn" data-role="back" type="button">Back</button><button class="btn" data-role="auto" type="button">Play slowly</button><button class="btn" data-role="reset" type="button">Restart</button></div>
+<div class="lg"><span style="--c:var(--acc)">Visited (darker is later)</span><span style="--c:#fff">In the open list</span><span style="--c:var(--yel)">Visited now</span></div></div>
+<div>
+<div class="counters"><div>Nodes visited<b data-role="visited">0</b></div><div>Open list size<b data-role="frontier">1</b></div><div>Route cost<b data-role="cost">searching</b></div></div>
+<div class="explain" data-role="explain" aria-live="polite"></div>
+<h4>Open list, best first</h4>
+<table class="open" data-role="open"></table>
+</div></div></div>
+</div></section>
+
+<section id="astar" class="alt"><div class="wrap">
+<span class="tag as">A* enemy</span>
+<h2>A* Search</h2>
+<div class="g2">
+<div class="card"><h3>How it works</h3>
 <div class="f">f(n) = g(n) + h(n)</div>
-<ul class="s"><li>Put the enemy’s tile in a priority queue ordered by g + h.</li><li>Take the lowest f, mark it explored.</li><li>Add neighbours, and update any tile reached by a cheaper route, until Pac-Man’s tile is taken.</li></ul></div>
+<p>It adds the cost already paid to the guess. A tile that was reached by a long detour looks worse, so the search turns back.</p>
+<ol class="s" style="margin:0"><li>Take the open tile with the lowest f = g + h.</li><li>Visit it. If a neighbour is reached by a cheaper route, update it.</li><li>Repeat until Pac-Man’s tile is taken.</li></ol></div>
+<div class="card"><h3>What to know</h3>
+<span class="chip yes">Complete: yes</span><span class="chip yes">Optimal: yes</span><span class="chip no">Visits more nodes</span>
+<ul class="s" style="margin:0"><li><b>Strength:</b> the route is always the shortest, because the Manhattan guess never overestimates.</li><li><b>Weakness:</b> it visits more nodes than Greedy on long routes and keeps the g value of every tile.</li></ul></div>
 </div>
-
-<div class="card tw" style="margin-top:28px"><table><thead><tr><th></th><th>Greedy Best-First</th><th>A*</th></tr></thead><tbody>
-<tr><td><b>Complete</b></td><td class="w">Yes, on this finite maze, because it never reopens explored tiles</td><td class="w">Yes, on a finite maze with positive step costs</td></tr>
-<tr><td><b>Optimal</b></td><td class="l">No, its route can be longer than the shortest</td><td class="w">Yes, because Manhattan distance never overestimates on a four-direction grid</td></tr>
-<tr><td><b>Speed to a route</b></td><td class="w">Usually faster, it expands fewer nodes on long routes</td><td>Usually slower, it keeps exploring until the route is proven shortest</td></tr>
-<tr><td><b>Time on this maze</b></td><td colspan="2">O(V log V) for both with a priority queue, where V is the number of tiles</td></tr>
-<tr><td><b>General worst case</b></td><td>O(b<sup>m</sup>)</td><td>Exponential in the solution depth d, small with a good heuristic</td></tr>
-<tr><td><b>Memory</b></td><td colspan="2">O(V) for both, since they store the explored tiles and the frontier</td></tr>
-</tbody></table></div>
-
-<div class="g4 vd" style="margin-top:28px">
-<div class="card"><span class="tag gr">Faster to compute</span><b>Greedy</b><p>Expands fewer nodes to find a first route.</p></div>
-<div class="card"><span class="tag" style="background:var(--ink)">Complete</span><b>Both</b><p>Each one finds a route whenever one exists in this maze.</p></div>
-<div class="card"><span class="tag as">Optimal</span><b>A* only</b><p>It is the only one that guarantees the shortest route.</p></div>
-<div class="card" style="background:var(--yel)"><span class="tag" style="background:var(--red)">Better enemy</span><b>A*</b><p>The shortest route catches the main character sooner.</p></div>
-</div>
-
-<div class="lab card">
-<h3>Algorithms</h3>
-<p>Both algorithms search the same maze at the same time. Press Play, or drag the slider, to see how each one explores. Pick a tool and click the maze to move the enemy, move Pac-Man or draw walls.</p>
-<div class="tools">
-<button class="btn y" data-tool="start" aria-pressed="true" type="button">Move enemy</button>
-<button class="btn" data-tool="goal" aria-pressed="false" type="button">Move Pac-Man</button>
-<button class="btn" data-tool="wall" aria-pressed="false" type="button">Draw walls</button>
-<button class="btn" id="tricky" type="button">Find a tricky route</button>
-<button class="btn" id="lreset" type="button">Reset maze</button>
-</div>
-<div class="pair">
-<div class="pn"><span class="tag gr">Greedy Best-First</span><canvas id="lg" aria-label="Greedy search from the enemy to Pac-Man"></canvas><p class="st" id="sg"></p></div>
-<div class="pn"><span class="tag as">A* Search</span><canvas id="la" aria-label="A* search from the enemy to Pac-Man"></canvas><p class="st" id="sa"></p></div>
-</div>
-<div class="lg"><span style="--c:#CDB3E0">Explored tiles (darker is later)</span><span style="--c:#fff">Frontier, waiting to be explored</span><span style="--c:var(--yel)">Tile being explored</span><span style="--c:var(--ink)">Route</span></div>
-<div class="tr" style="margin-top:16px">
-<button class="btn r" id="lp" type="button">Play</button><button class="btn" id="lb" type="button">Step back</button><button class="btn" id="lf" type="button">Step forward</button>
-<input type="range" id="ls" min="0" max="1" value="0" aria-label="Search step"><b id="lt"></b></div>
-<p class="hv" id="hv">Hover over a tile to read its h, g and f values.</p>
-<div class="g2" style="margin-top:8px"><div id="lbars"></div><div><h3>What happened here</h3><p id="verdict" style="margin:0"></p></div></div>
-</div>
+<div class="viewer card" data-mode="astar">
+<div class="vh"><span class="tag as">A* enemy</span><h3>Watch it think, node by node</h3></div>
+<p>Press <b>Next node</b> to visit one tile at a time. The number on a tile shows the order in which it was visited. You can also move the enemy, move Pac-Man or draw walls.</p>
+<div class="tools"><button class="btn sm" data-tool="start" aria-pressed="true" type="button">Move enemy</button><button class="btn sm" data-tool="goal" aria-pressed="false" type="button">Move Pac-Man</button><button class="btn sm" data-tool="wall" aria-pressed="false" type="button">Draw walls</button><button class="btn sm" data-act="tricky" type="button">Find a tricky route</button><button class="btn sm" data-act="maze-reset" type="button">Reset maze</button></div>
+<div class="vgrid">
+<div><canvas data-role="cv" aria-label="A* enemy searching the maze, one node at a time"></canvas>
+<div class="ctl"><button class="btn acc" data-role="next" type="button">Next node</button><button class="btn" data-role="back" type="button">Back</button><button class="btn" data-role="auto" type="button">Play slowly</button><button class="btn" data-role="reset" type="button">Restart</button></div>
+<div class="lg"><span style="--c:var(--acc)">Visited (darker is later)</span><span style="--c:#fff">In the open list</span><span style="--c:var(--yel)">Visited now</span></div></div>
+<div>
+<div class="counters"><div>Nodes visited<b data-role="visited">0</b></div><div>Open list size<b data-role="frontier">1</b></div><div>Route cost<b data-role="cost">searching</b></div></div>
+<div class="explain" data-role="explain" aria-live="polite"></div>
+<h4>Open list, best first</h4>
+<table class="open" data-role="open"></table>
+</div></div></div>
 </div></section>
 
 <section id="arena"><div class="wrap">
 <h2>The arena</h2>
-<p>Choose how to play. In the duel, Pac-Man wanders randomly and two enemies hunt him in two identical mazes, Blinky with Greedy and Pinky with A*, so the only difference is the algorithm. In play mode you steer Pac-Man yourself and both enemies hunt you in the same maze. Each enemy plans again after every move.</p>
-<div class="ctl"><button class="btn y" id="mDuel" type="button" aria-pressed="true">Watch the duel</button><button class="btn" id="mPlay" type="button" aria-pressed="false">Play yourself</button></div>
-<div id="duelWrap">
-<div class="ctl" style="margin-top:16px">
-<button class="btn y" id="play" type="button">Play</button>
-<button class="btn" id="restart" type="button">Restart</button>
-<label><input type="checkbox" id="ex" checked> Show explored tiles</label>
-<b id="rd" style="margin-left:auto"></b>
+<p class="lead">Each enemy chases Pac-Man in its own maze, slowly, from node to node. Press <b>Run</b> and Pac-Man wanders by himself. Press <b>Play</b> and you steer him with the arrow keys, W A S D, a swipe or the buttons. The counters show how many nodes the enemy visits as it plans, live.</p>
+<div class="g2">
+<div class="arena-card card" data-mode="greedy">
+<div class="hud"><span>Greedy enemy</span><span class="t">f(n) = h(n)</span></div>
+<canvas data-role="cv" tabindex="0" aria-label="Greedy enemy chasing Pac-Man"></canvas>
+<div class="body">
+<p class="status" data-role="status" role="status"></p>
+<div class="ctl" style="margin-top:0"><button class="btn acc" data-role="run" type="button">Run</button><button class="btn" data-role="play" type="button">Play</button><button class="btn" data-role="reset" type="button">Reset</button><label><input type="checkbox" data-role="route" checked> Route</label><label><input type="checkbox" data-role="explored"> Visited nodes</label></div>
+<div class="dpad"><span></span><button class="btn sm" data-dir="3" type="button">Up</button><span></span><button class="btn sm" data-dir="2" type="button">Left</button><button class="btn sm" data-dir="1" type="button">Down</button><button class="btn sm" data-dir="0" type="button">Right</button></div>
+<div class="stats">
+<div>Nodes visited in this plan<b data-role="nodesNow">-</b></div><div>Nodes visited in total<b data-role="nodesTotal">0</b></div><div>Plans made<b data-role="plans">0</b></div><div>Average nodes per plan<b data-role="avg">-</b></div>
+<div>Route cost now (moves)<b data-role="costNow">-</b></div><div>Shortest possible (moves)<b data-role="best">-</b></div><div>Steps taken<b data-role="steps">0</b></div><div>Score<b data-role="score">0</b></div>
+</div></div></div>
+<div class="arena-card card" data-mode="astar">
+<div class="hud"><span>A* enemy</span><span class="t">f(n) = g(n) + h(n)</span></div>
+<canvas data-role="cv" tabindex="0" aria-label="A* enemy chasing Pac-Man"></canvas>
+<div class="body">
+<p class="status" data-role="status" role="status"></p>
+<div class="ctl" style="margin-top:0"><button class="btn acc" data-role="run" type="button">Run</button><button class="btn" data-role="play" type="button">Play</button><button class="btn" data-role="reset" type="button">Reset</button><label><input type="checkbox" data-role="route" checked> Route</label><label><input type="checkbox" data-role="explored"> Visited nodes</label></div>
+<div class="dpad"><span></span><button class="btn sm" data-dir="3" type="button">Up</button><span></span><button class="btn sm" data-dir="2" type="button">Left</button><button class="btn sm" data-dir="1" type="button">Down</button><button class="btn sm" data-dir="0" type="button">Right</button></div>
+<div class="stats">
+<div>Nodes visited in this plan<b data-role="nodesNow">-</b></div><div>Nodes visited in total<b data-role="nodesTotal">0</b></div><div>Plans made<b data-role="plans">0</b></div><div>Average nodes per plan<b data-role="avg">-</b></div>
+<div>Route cost now (moves)<b data-role="costNow">-</b></div><div>Shortest possible (moves)<b data-role="best">-</b></div><div>Steps taken<b data-role="steps">0</b></div><div>Score<b data-role="score">0</b></div>
+</div></div></div>
 </div>
-<div class="duel">
-<div class="cab card" style="padding:0;overflow:hidden"><div class="hud"><span>Blinky</span><span class="t">hunts with Greedy</span></div><canvas id="cg" aria-label="Blinky hunting Pac-Man with Greedy"></canvas><p id="sg2" role="status" style="margin:0;padding:12px 18px;font-weight:700"></p></div>
-<div class="cab card" style="padding:0;overflow:hidden"><div class="hud"><span>Pinky</span><span class="t">hunts with A*</span></div><canvas id="ca" aria-label="Pinky hunting Pac-Man with A*"></canvas><p id="sa2" role="status" style="margin:0;padding:12px 18px;font-weight:700"></p></div>
-</div>
-<div class="lg"><span style="--c:#CDB3E0">Greedy route</span><span style="--c:#A9D6B6">A* route</span><span style="--c:var(--paper)">Explored tiles drawn faintly</span></div>
-<div class="card" style="margin-top:24px"><h3>Live comparison</h3>
-<div class="lg" style="margin:0 0 12px"><span style="--c:var(--gr)">Greedy</span><span style="--c:var(--as)">A*</span></div>
-<div class="g2"><div id="lt2"></div><div><div class="board" id="bd" style="margin:0;flex-direction:column;gap:8px"></div></div></div></div>
-</div>
-<div id="playWrap" hidden>
-<p style="margin-top:16px">Steer Pac-Man with the arrow keys or W, A, S, D, swipe on the maze, or use the buttons. Eat every pellet and avoid the enemies. Blinky hunts you with Greedy and Pinky with A*. They start in different corners, so use the duel for a fair race.</p>
-<div class="ctl"><button class="btn y" id="pplay" type="button">Play</button><button class="btn" id="prestart" type="button">Restart</button><label><input type="checkbox" id="prt" checked> Show enemy routes</label><label><input type="checkbox" id="pex"> Show explored tiles</label></div>
-<div class="arena">
-<div class="cab card" style="padding:0;overflow:hidden"><div class="hud"><span>Score <b id="psc">0</b></span><span id="plv"></span><span class="t">Arrow keys or swipe</span></div><canvas id="cp" tabindex="0" aria-label="Play Pac-Man with the arrow keys while Blinky and Pinky hunt you"></canvas><p id="pmsg" role="status" style="margin:0;padding:12px 18px;font-weight:700;min-height:3em"></p>
-<div class="dpad"><span></span><button class="btn" data-dir="3" type="button">Up</button><span></span><button class="btn" data-dir="2" type="button">Left</button><button class="btn" data-dir="1" type="button">Down</button><button class="btn" data-dir="0" type="button">Right</button></div></div>
-<div class="card"><h3>Who is hunting you</h3>
-<div class="lg" style="margin:0 0 12px"><span style="--c:var(--gr)">Blinky: Greedy</span><span style="--c:var(--as)">Pinky: A*</span></div><div id="lt3"></div><div class="board" id="bd2" style="flex-direction:column;gap:8px"></div></div>
-</div></div>
 </div></section>
+
+<section id="comparison" class="alt"><div class="wrap">
+<h2>Comparison</h2>
+<p class="lead">Same problem, same maze, same guess. Here is how the two algorithms compare.</p>
+<div class="answers">
+<div class="card answer"><span class="tag">Complete?</span><b>Both</b><p>Each one finds a route whenever one exists.</p></div>
+<div class="card answer"><span class="tag as">Optimal?</span><b>A* only</b><p>Only A* always returns the shortest route.</p></div>
+<div class="card answer"><span class="tag gr">Faster?</span><b>Greedy</b><p>It visits fewer nodes to find a route.</p></div>
+<div class="card answer" style="background:var(--yel)"><span class="tag" style="background:var(--red)">Better?</span><b>A*</b><p>Its shorter routes catch Pac-Man sooner.</p></div>
+</div>
+<div class="card tw" style="margin-top:28px"><table><thead><tr><th></th><th>Greedy</th><th>A*</th></tr></thead><tbody>
+<tr><td><b>Complete</b></td><td class="w">Yes</td><td class="w">Yes</td></tr>
+<tr><td><b>Optimal</b></td><td class="l">No</td><td class="w">Yes</td></tr>
+<tr><td><b>Nodes visited</b></td><td class="w">Fewer</td><td>More</td></tr>
+<tr><td><b>Route cost</b></td><td class="l">Can be longer</td><td class="w">Always the shortest</td></tr>
+<tr><td><b>Catches Pac-Man</b></td><td class="l">Slower</td><td class="w">Faster</td></tr>
+<tr><td><b>Memory</b></td><td>O(V)</td><td>O(V) plus g values</td></tr>
+</tbody></table></div>
+<div class="g2" style="margin-top:28px">
+<div class="card"><h3>On the maze you set up</h3><p>Move the enemy, move Pac-Man or draw walls in the Greedy or A* section above, and this updates.</p><div id="cmpLive"></div><p id="cmpText" style="margin:0"></p></div>
+<div class="card"><h3>Measured in our experiments</h3>
+<div class="lg" style="margin:0 0 12px"><span style="--c:var(--gr)">Greedy</span><span style="--c:var(--as)">A*</span></div>
+<div class="numbers">
+<div class="num"><div class="v"><span>133</span><span>254</span></div><p>Nodes visited on a 60x60 map</p></div>
+<div class="num"><div class="v"><span>25.9</span><span>33.3</span></div><p>Nodes visited on a long first plan in the maze</p></div>
+<div class="num"><div class="v"><span>26%</span><span>0%</span></div><p>Plans longer than the shortest route</p></div>
+<div class="num"><div class="v"><span>25.3</span><span>21.7</span></div><p>Steps to catch Pac-Man</p></div>
+</div></div>
+</div>
+</div></section>
+
+<section id="conclusion"><div class="wrap">
+<h2>Conclusion</h2>
+<div class="verdict">
+<div class="card"><h3>How the problem is solved</h3>
+<ol class="s" style="margin:0"><li>The maze becomes a graph, and every move costs 1.</li><li>The enemy runs a search from its tile to Pac-Man’s tile.</li><li>It moves one node along the route it found.</li><li>Pac-Man moved, so it searches again, after every step.</li></ol>
+<p style="margin-top:12px">Greedy and A* are two ways to do step 2. Both always find a route when one exists. They differ in how many nodes they visit and in how good the route is.</p></div>
+<div class="card win"><span class="tag as">Best for games</span><h3>A* Search</h3><p style="margin:0">For an enemy that must really reach the main character, A* is the better choice. Its route is always the shortest, so the enemy catches Pac-Man sooner: 21.7 steps against 25.3. It visits a few more nodes, which is a small price.</p></div>
+</div>
+<div class="card alt-card" style="margin-top:24px"><span class="tag gr">When Greedy is enough</span><p style="margin:0">Use Greedy when many enemies must plan every frame, when the map is very large, or when an approximate chase is good enough. It visits fewer nodes, but it can take a longer route.</p></div>
+</div></section>
+</main>
 
 <footer><div class="wrap">
 <h3>Team Members</h3>
-<div class="team" id="team"></div>
+<div class="team">
+<div class="mem"><b>ALAA HIRZALLAH</b><span>202410590</span></div>
+<div class="mem"><b>MOHAMED ELSAYEDAHMAD</b><span>202410100</span></div>
+<div class="mem"><b>YOUSEF OBIDAT</b><span>202410138</span></div>
+<div class="mem"><b>EMRAN MAHAFDAH</b><span>202420288</span></div>
+</div>
 </div></footer>
 
 <script src="js/config.js"></script>
 <script src="js/algorithms.js"></script>
 <script src="js/drawing.js"></script>
-<script src="js/characters.js"></script>
-<script src="js/algorithms-view.js"></script>
-<script src="js/duel.js"></script>
-<script src="js/play.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/stepper.js"></script>
+<script src="js/comparison.js"></script>
+<script src="js/arena.js"></script>
 <script src="js/main.js"></script>
 <script src="js/pwa.js"></script>
 </body>

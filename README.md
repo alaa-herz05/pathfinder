@@ -4,29 +4,26 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Course-Artificial%20Intelligence%20(508352)-1C1411?style=for-the-badge" alt="Course">
-  <img src="https://img.shields.io/badge/Algorithms-Greedy%20Best--First%20%7C%20A*-1F7A3C?style=for-the-badge" alt="Algorithms">
-  <img src="https://img.shields.io/badge/Built%20with-HTML%20%7C%20CSS%20%7C%20JavaScript-F6BE2C?style=for-the-badge&labelColor=1C1411" alt="Stack">
+  <img src="https://img.shields.io/badge/Greedy-Best--First-7C3AA8?style=for-the-badge" alt="Greedy Best-First Search">
+  <img src="https://img.shields.io/badge/A*-Search-1F7A3C?style=for-the-badge" alt="A* Search">
 </p>
 
 <p align="center">
+  <img src="assets/greedy-enemy.svg" alt="Greedy enemy" width="84">
+  <img src="assets/astar-enemy.svg" alt="A* enemy" width="84">
   <img src="assets/pacman.svg" alt="Pac-Man" width="84">
-  <img src="assets/blinky.svg" alt="Blinky" width="84">
-  <img src="assets/pinky.svg" alt="Pinky" width="84">
-  <img src="assets/inky.svg" alt="Inky" width="84">
-  <img src="assets/clyde.svg" alt="Clyde" width="84">
-  
 </p>
 
 ## About the project
 
 **Pathfinder** is an interactive, educational web project for the Artificial Intelligence course. It studies **how an enemy finds the main character in a maze**, using the Pac-Man maze as the test environment.
 
-Pac-Man, the **main character**, wanders randomly and eats pellets. The **enemies** must find him, and because he keeps moving they plan a new route after every step. Two informed search algorithms compete to produce that route:
+The enemy must find a route to Pac-Man around the walls, and because Pac-Man keeps moving, it plans a new route after every step. Two informed search algorithms are compared:
 
-| System | Algorithm | Enemy | Priority function |
+| Enemy | Algorithm | Colour | Priority function |
 | --- | --- | --- | --- |
-| 1 | Greedy Best-First Search | Blinky (red) | `f(n) = h(n)` |
-| 2 | A* Search | Pinky (pink) | `f(n) = g(n) + h(n)` |
+| Greedy enemy | Greedy Best-First Search | Purple | `f(n) = h(n)` |
+| A* enemy | A* Search | Green | `f(n) = g(n) + h(n)` |
 
 The project answers three questions: which algorithm is **faster**, which is **complete**, and which is **optimal**.
 
@@ -36,98 +33,78 @@ Open the project online: `https://<your-username>.github.io/pathfinder-ai-pacman
 
 To enable it, go to **Settings > Pages**, choose the `main` branch and the root folder, then save.
 
+## How the website is organised
+
+1. **Introduction:** the problem, the maze as a graph, and how the problem is solved in four steps.
+2. **The algorithms, an overview:** open list, visited nodes, `h(n)`, `g(n)`, and the loop both algorithms share.
+3. **Greedy Best-First Search** (purple): its own section with an explanation and a step-by-step viewer.
+4. **A\* Search** (green): its own section, laid out the same way.
+5. **The arena:** two separate mazes, one per algorithm. Each has a **Run** button (Pac-Man wanders by himself) and a **Play** button (you steer Pac-Man).
+6. **Comparison:** complete, optimal, faster and better, in one table plus measured numbers.
+7. **Conclusion:** how the problem is solved and which algorithm is best for games.
+
 ## Features
 
-- **Duel mode.** Two identical copies of the maze run side by side. Pac-Man follows exactly the same random path in both, Blinky hunts him with Greedy and Pinky hunts him with A*. A live scoreboard shows who caught him first, the steps to catch, the nodes expanded, the route length and the planning time.
-- **Play yourself.** Steer Pac-Man with the arrow keys, W, A, S, D, a swipe on the phone or on-screen buttons while Blinky (Greedy) and Pinky (A*) hunt you in the same maze, with live statistics for both enemies.
-- **Algorithms view.** Both algorithms search the same maze at once. Play the search, drag the step slider, or step forward and back to see the explored tiles, the frontier and the route form.
-- **Interactive maze.** Move the enemy, move Pac-Man or draw walls, then hover over any tile to read its `h`, `g` and `f` values.
-- **Vintage cartoon theme.** A 1930s cartoon look with ink outlines, aged paper, film grain and hand-drawn characters.
-- **Installable app.** Works offline as a Progressive Web App.
-
-### The arena (duel mode)
+- **Step by step, node by node.** Press **Next node** to visit one tile at a time. Every visited tile shows its visit order, the explanation panel says what the algorithm just did, and the open list is shown with its `h`, `g` and `f` values. **Play slowly** does the same automatically, one node per second.
+- **Edit the maze.** Move the enemy, move Pac-Man or draw walls, and both viewers and the comparison update.
+- **Slow chase from node to node.** The enemy glides from one node to the next. In **Run** Pac-Man wanders randomly. In **Play** you steer him with the arrow keys, W A S D, a swipe on the phone or the on-screen buttons.
+- **Live cost counters.** For each enemy: nodes visited in the current plan, nodes visited in total, plans made, average nodes per plan, route cost and the shortest possible route. There are no rounds: the counters keep updating while the chase goes on.
+- **Vintage cartoon theme** and an **installable app** that works offline.
 
 <p align="center">
-  <img src="assets/arena.svg" alt="Blinky hunts Pac-Man with Greedy and Pinky hunts him with A*" width="100%">
+  <img src="assets/arena.svg" alt="The Greedy enemy and the A* enemy chase Pac-Man in separate mazes" width="100%">
 </p>
 
-In this example the enemy starts at the top right and Pac-Man waits at the bottom. Greedy expanded 44 tiles and walked a 33-move route, while A* expanded 63 tiles and walked the shortest route of 21 moves.
-
-### Greedy versus A* on the same route
+In this example the enemy starts at the top right and Pac-Man waits at the bottom. The Greedy enemy visited 44 nodes and its route costs 33 moves. The A* enemy visited 63 nodes and its route costs the shortest possible, 21 moves.
 
 <p align="center">
-  <img src="assets/compare.svg" alt="Greedy explores 32 tiles and finds a 25 move route, A* explores 35 tiles and finds a 15 move route" width="100%">
+  <img src="assets/compare.svg" alt="Greedy visits 32 nodes and finds a 25 move route, A* visits 35 nodes and finds a 15 move route" width="100%">
 </p>
-
-Greedy expanded fewer tiles (32 against 35) but walked a route 10 moves longer (25 against 15). A* explored slightly more and returned the shortest route.
 
 ## How the algorithms work
 
-**Greedy Best-First Search** always opens the tile that looks closest to Pac-Man and ignores the distance already walked. It is fast but can be misled by walls.
+Both keep an **open list** of discovered tiles and always take the best one. A tile is **visited** when it is taken from the open list, and the number of visited nodes is the cost of a search.
 
-**A\* Search** adds the real cost so far, `g(n)`, to the estimate `h(n)`. It balances progress against distance left and returns a shortest route when the heuristic never overestimates.
+- **Greedy Best-First Search** takes the tile with the lowest `h(n)`. It ignores how far the enemy has already walked, so it is fast but can be misled by walls.
+- **A\* Search** takes the tile with the lowest `g(n) + h(n)`. It balances the cost so far against the guess, and returns a shortest route when the guess never overestimates.
 
-Both use the same heuristic, the Manhattan distance, on a four-direction grid:
+Both use the Manhattan distance as the guess:
 
 ```
 h(n) = |x_n - x_pacman| + |y_n - y_pacman|
 ```
 
-## Which one is faster, complete and optimal?
+## Which one is complete, optimal and faster?
 
-| Criterion | Greedy Best-First | A* |
+| Criterion | Greedy | A* |
 | --- | --- | --- |
-| Complete | Yes, on this finite maze, because explored tiles are never reopened | Yes, with positive step costs |
-| Optimal | No, the route can be longer than the shortest | Yes, the Manhattan heuristic never overestimates |
-| Faster to compute | Yes, fewer nodes expanded on long routes | No, explores until the route is proven shortest |
-| Faster to catch Pac-Man | No, longer routes | Yes, shorter routes |
-| Time on this maze | O(V log V) | O(V log V) |
-| General worst case | O(b^m) | Exponential in the solution depth |
-| Memory | O(V) | O(V) plus a g value per tile |
+| Complete | Yes | Yes |
+| Optimal | No, the route can be longer | Yes, always the shortest |
+| Nodes visited | Fewer | More |
+| Route cost | Can be longer | Shortest |
+| Catches Pac-Man | Slower | Faster |
+| Memory | O(V) | O(V) plus g values |
 
-`V` is the number of tiles, `b` the branching factor and `m` the maximum depth.
+`V` is the number of tiles.
 
-### Measured results (2,000 hunting rounds)
+### Measured results (2,000 hunts)
 
-| Measure | Greedy (Blinky) | A* (Pinky) |
+| Measure | Greedy | A* |
 | --- | --- | --- |
 | Steps to catch Pac-Man (average) | 25.3 | 21.7 |
-| Rounds caught first | 337 | 980 (683 ties) |
 | Plans longer than the shortest route | 26.3% | 0% |
-| Nodes expanded on the first, long plan | 25.9 | 33.3 |
-| Route length of the first plan (moves) | 22.0 | 18.3 |
-| Nodes expanded per plan (average) | 14.5 | 14.6 |
+| Nodes visited on the first, long plan | 25.9 | 33.3 |
+| Nodes visited on a 60x60 map with 10% obstacles | 133 | 254 |
 
 Both algorithms found a route in every case where one existed (5,000 random maps, 0 disagreements), so both are **complete**. Only A* always returned the shortest route, so only A* is **optimal**.
 
-**Conclusion.** Greedy is cheaper to compute on long routes, both are complete, and only A* is optimal. For an enemy that hunts a moving main character, the shortest route catches him sooner, so **A* is the better choice overall**.
-
-## Fair comparison
-
-Both systems run under identical conditions:
-
-- the same maze, the same enemy start tile and the same Pac-Man path in both copies
-- the same movement rules (four directions, cost of one per move)
-- the same Manhattan heuristic
-- the same hardware and testing conditions
-
-They are compared on **nodes expanded**, **route length**, **planning time** and **steps to catch Pac-Man**.
+**Conclusion.** Greedy visits fewer nodes, both are complete, and only A* is optimal. For an enemy that must really reach a moving main character, the shortest route catches him sooner, so **A* is the better choice for this kind of game system**. Greedy is enough when many enemies must plan cheaply or an approximate chase is good enough.
 
 ## Research questions
 
 1. Which algorithm finds a valid path faster: Greedy Best-First Search or A*?
-2. Which algorithm produces shorter paths around the obstacles?
-3. How do map layout and obstacle placement affect the efficiency of each algorithm?
-
-## Characters
-
-| Character | Role in the project |
-| --- | --- |
-| <img src="assets/pacman.svg" width="56" alt="Pac-Man"> Pac-Man | Main character, wanders randomly |
-| <img src="assets/blinky.svg" width="56" alt="Blinky"> Blinky | Enemy, hunts Pac-Man with Greedy Best-First Search |
-| <img src="assets/pinky.svg" width="56" alt="Pinky"> Pinky | Enemy, hunts Pac-Man with A* Search |
-| <img src="assets/inky.svg" width="56" alt="Inky"> Inky | Enemy (appears in the cast only) |
-| <img src="assets/clyde.svg" width="56" alt="Clyde"> Clyde | Enemy (appears in the cast only) |
+2. Which algorithm produces shorter paths, and is each algorithm complete and optimal?
+3. How do map size and obstacle placement affect the efficiency of each algorithm?
 
 ## Repository structure
 
@@ -139,23 +116,24 @@ pathfinder-ai-pacman/
 ├── js/
 │   ├── config.js            The maze, colours and small helpers
 │   ├── algorithms.js        Greedy Best-First Search and A* (shared priority queue)
-│   ├── drawing.js           Cartoon drawing: Pac-Man, ghosts, maze, routes
-│   ├── characters.js        Character cards, hero poster, team cards
-│   ├── algorithms-view.js   Both searches side by side, step by step
-│   ├── duel.js              Arena, duel mode (random Pac-Man, two hunters)
-│   ├── play.js              Arena, play mode (you steer Pac-Man) and mode switch
+│   ├── drawing.js           Cartoon drawing: Pac-Man, enemies, maze, routes
+│   ├── lab.js               Shared maze, enemy and Pac-Man positions and the editing tools
+│   ├── stepper.js           Step-by-step viewer, one per algorithm
+│   ├── comparison.js        Live comparison bars
+│   ├── arena.js             Arena: Run and Play modes, slow node-to-node chase, live counters
 │   ├── main.js              Start-up
 │   └── pwa.js               Registers the service worker
 ├── manifest.webmanifest     App manifest (name, colours, icons)
 ├── sw.js                    Service worker for offline use
 ├── icons/                   App icons
 ├── assets/                  Illustrations used in this README
+├── LICENSE
 └── README.md
 ```
 
 The scripts are plain classic scripts loaded in the order listed in `index.html`, so the site also works when `index.html` is opened directly from disk.
 
-**Where to change things:** the algorithms are in `js/algorithms.js`, the maze in `js/config.js`, the look of the page in `css/style.css`, and the game rules of each mode in `js/duel.js` and `js/play.js`.
+**Where to change things:** the algorithms are in `js/algorithms.js`, the maze in `js/config.js`, the look of the page in `css/style.css`, the step-by-step explanations in `js/stepper.js`, and the chase rules and speed in `js/arena.js`.
 
 ## Run locally
 
@@ -186,9 +164,8 @@ To get an Android package (`.apk` or `.aab`) or a Windows installer, paste the l
 
 - HTML5 for the page (`index.html`)
 - CSS3 for the cartoon theme (`css/style.css`)
-- JavaScript (ES6) split into small files in `js/`: the search algorithms, the drawing code, the duel, play mode and the algorithms view
-- HTML Canvas for the arena and the step-by-step visualisation
-- A binary heap as the priority queue for both algorithms
+- JavaScript (ES6) in small files in `js/`: the search algorithms, the drawing code, the step-by-step viewer and the arena
+- HTML Canvas for the maze, a binary heap as the priority queue
 - Web App Manifest and a service worker for installation and offline use
 
 ## Team
@@ -221,4 +198,4 @@ To get an Android package (`.apk` or `.aab`) or a Windows installer, paste the l
 
 ## License
 
-This project was created for academic purposes as part of the Artificial Intelligence course.
+Released under the MIT License. See [LICENSE](LICENSE).
